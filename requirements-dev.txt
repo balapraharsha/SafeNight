@@ -1,5 +1,5 @@
 aws-sam-cli==1.175.0
-pytest
+pytest==9.2.0
 moto[dynamodb]==5.2.7
-boto3
-ruff
+boto3==1.44.5
+ruff==0.17.7
