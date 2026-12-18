@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-18T09:51:58.280332+00:00",
+  "invalidSecret": 403,
+  "invalidBody": 400,
+  "syntheticUnregistered": 200,
+  "botAuthenticated": true
+}

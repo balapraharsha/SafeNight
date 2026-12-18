@@ -8,7 +8,7 @@ A warning about indoor charcoal offers little comfort to someone who lacks blank
 
 A private Telegram check asks about indoor fuel, alternative warmth and bedding. Workers can listen to Hindi audio or read the questions. An administrator assigns a primary supervisor and a backup. If the primary stays silent, a timed reminder precedes escalation. A supervisor can report delivery, but only the worker can confirm receipt. Rejection reopens the request. Silence leaves it unresolved.
 
-AWS Lambda processes authenticated updates. DynamoDB records decisions and notification attempts. Step Functions manages deadlines while Polly and S3 supply reusable audio. Local simulations exercise repeated answers, late responses and competing updates. Live AWS timers passed. Telegram delivery still requires verification. The prototype cannot detect carbon monoxide or summon responders. Worker adoption and effectiveness remain open questions.
+AWS Lambda processes authenticated updates. DynamoDB records decisions and notification attempts. Step Functions manages deadlines while Polly and S3 supply reusable audio. Local simulations exercise repeated answers, late responses and competing updates. Live timers passed. One worker received Hindi Telegram audio. The prototype cannot detect carbon monoxide or summon responders. Worker adoption and effectiveness remain open questions.
 
 ## Technical description and AWS choices
 

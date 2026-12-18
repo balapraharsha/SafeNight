@@ -1,10 +1,10 @@
 {
-  "utc": "2026-12-18T09:44:58.540200+00:00",
+  "utc": "2026-12-18T09:51:59.732986+00:00",
   "region": "ap-south-1",
-  "stack": "UPDATE_FAILED",
+  "stack": "UPDATE_COMPLETE",
   "resources": {
     "Api": "CREATE_COMPLETE",
-    "ApiApiGatewayDefaultStage": "CREATE_FAILED",
+    "ApiApiGatewayDefaultStage": "CREATE_COMPLETE",
     "Audio": "CREATE_COMPLETE",
     "Bot": "CREATE_COMPLETE",
     "BotHookPermission": "CREATE_COMPLETE",

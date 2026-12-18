@@ -25,6 +25,8 @@ python scripts/admin.py register
 python scripts/admin.py hook
 ```
 
+For the existing deployed bot, skip provisioning, secret creation and webhook setup. The current worker-only test record has unassigned supervisor slots and no scheduled months. Do not use it for actual assistance. Registration is conditional and cannot overwrite an existing identity. Use a separate approved trio or migrate the test record through a reviewed transaction before staging the handoff.
+
 Enter the dedicated token privately at the hidden prompt. The script creates both Standard SecureStrings without overwriting. Register distinct approved numeric IDs in worker, primary, backup order. Keep the synthetic site key. All three must initiate /start before the scenario. Verify text and MP3 playback first. Review failed ledger entries before using `python scripts/admin.py reconcile`. Use a fresh Lambda environment after secret rotation.
 
 Scheduler defaults to 21:00 India time, November through February. Edit ScheduleExpression before deployment for other times. Pilot mode sets 900 and 3600 seconds for response and follow-up. Demo sets 15 and 45. Optional integer site attributes delay and follow override seconds. Keep them positive and under 43200. Only after explicit approval use `python scripts/admin.py enable`. Use `disable` to pause.

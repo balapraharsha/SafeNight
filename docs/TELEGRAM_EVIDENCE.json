@@ -1,0 +1,18 @@
+{
+  "checkedUTC": "2026-12-18T09:56:11.323709+00:00",
+  "webhookMatches": true,
+  "pending": 0,
+  "lastError": false,
+  "active": true,
+  "workerOnly": true,
+  "workerJobs": [
+    {
+      "status": "accepted",
+      "voiceRequested": true,
+      "attempts": 1
+    }
+  ],
+  "answerCount": 0,
+  "requestCreated": false,
+  "allJobsAccepted": true
+}

@@ -9,3 +9,11 @@ Polly Aditi generated 29,353 bytes of Hindi welcome audio using the deployment i
 To refresh evidence in the authenticated project environment run python scripts/aws_evidence.py without --start. The initial write was conditional. Do not create additional records to replay the same run. Keep the separate worker-facing recording gated on consent and actual private Telegram sessions.
 
 A second Standard execution replayed the exact same input at 15:13:59 India time and succeeded at 15:14:30. The record stayed at revision 2 with two unique events, zero jobs and the pending confirmation state. This is a live duplicate processing check with synthetic data.
+
+## HTTP and bot identity
+CloudFormation reached UPDATE_COMPLETE with all 14 resources created after the tagging permission correction. Telegram getMe confirmed a valid dedicated bot. The [redacted HTTP probe](HTTP_EVIDENCE.json) shows a 403 for the wrong secret, a 400 for malformed input with the right secret and a 200 for a synthetic unregistered private sender. These requests came from the verification script. They do not prove receipt by a Telegram user.
+
+## Live Telegram delivery
+The webhook reported the deployed HTTPS URL, no pending messages and no delivery error during the welcome check. A one-time private enrollment message identified the consenting worker. No supervisors were enrolled. DynamoDB recorded activation and accepted dispatch. The supplied Telegram screenshot shows the Hindi welcome, check and help buttons, an emergency button, and check.mp3 (00:09, 55.1 KB). This confirms receipt. Listening and comprehension have not been established.
+
+The original screenshot is held locally outside version control because it includes onboarding text. Its SHA-256 is A8710C3E8481D3B4D31BC2A3E24B18206FE606862150BD5291A9666EAAA1FFB7. See [redacted Telegram state](TELEGRAM_EVIDENCE.json). The shorter Polly cache probe above used the welcome phrase alone. The delivered greeting includes the command list.

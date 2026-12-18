@@ -1,6 +1,9 @@
-# SafeNight · NOT READY
-18 December 2026 · Partial AWS deployment in Mumbai. The safenight profile resolved to the intended non-root IAM user. CloudFormation stack safenight-demo is UPDATE_FAILED with successful resources preserved. Thirteen of fourteen resources reached CREATE_COMPLETE. The first API import was denied. An explicit HTTP API route and Lambda integration succeeded on the next change set. Default stage creation was denied apigateway:TagResource. The stage-specific grant proposal is kept locally outside Git. No webhook was registered.
+# SafeNight · NOT READY for full submission
 
-[Redacted inventory and history](docs/AWS_EVIDENCE.json) · [Live checks](docs/LIVE_TESTS.md) · [Local coverage](docs/TEST_REPORT.md). Two AWS executions succeeded. Identical replay left the revision at two. Hindi Polly and S3 cache checks succeeded. Scheduler disabled, log retention three days. Direct S3 control inspection denied. The original $0.25 demo estimate remains below $2, with actual charges unavailable.
+18 December 2026 · The Mumbai stack reached UPDATE_COMPLETE. All 14 resources were created. The scheduler remains disabled and logs have three-day retention. STS confirmed the dedicated non-root deployer. Both SecureStrings exist. Direct inspection of S3 public-access settings was denied. The template sets all four controls.
 
-Local pytest 24 passed. Ruff and source SAM lint passed. Next resolve stage permissions, retry the failed stack update, provision the two SecureStrings, verify the webhook, register three consenting participants and record the real handoff. See [runbook](docs/DEPLOYMENT.md). Use the guarded cleanup command only if retiring the stack.
+Two live synthetic Step Functions runs succeeded without changing the unresolved state on replay. The authenticated HTTP endpoint passed three checks. Telegram confirmed the configured webhook and one approved worker received Hindi text, buttons and an MP3. The original screenshot remains outside Git. No other account is enrolled. The latest read recorded zero answers and zero assistance requests.
+
+[Inventory and timings](docs/AWS_EVIDENCE.json) · [Telegram](docs/TELEGRAM_EVIDENCE.json) · [Live verification](docs/LIVE_TESTS.md) · [Local coverage](docs/TEST_REPORT.md)
+
+Twenty-four local tests passed. Demo planning estimate $0.25 against $2, actual charges unknown. Next confirm audio playback and the three normal answers, then obtain two more consenting accounts before testing real escalation, rejection and receipt. The worker-only test cannot summon help. [Runbook and cleanup](docs/DEPLOYMENT.md).
