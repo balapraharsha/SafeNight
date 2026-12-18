@@ -1,5 +1,5 @@
 {
-  "checkedUTC": "2026-12-18T09:56:11.323709+00:00",
+  "checkedUTC": "2026-12-18T09:57:45.408102+00:00",
   "webhookMatches": true,
   "pending": 0,
   "lastError": false,
@@ -10,9 +10,67 @@
       "status": "accepted",
       "voiceRequested": true,
       "attempts": 1
+    },
+    {
+      "status": "accepted",
+      "voiceRequested": true,
+      "attempts": 1
+    },
+    {
+      "status": "accepted",
+      "voiceRequested": false,
+      "attempts": 1
+    },
+    {
+      "status": "accepted",
+      "voiceRequested": false,
+      "attempts": 1
+    },
+    {
+      "status": "accepted",
+      "voiceRequested": true,
+      "attempts": 1
+    },
+    {
+      "status": "accepted",
+      "voiceRequested": true,
+      "attempts": 1
     }
   ],
-  "answerCount": 0,
-  "requestCreated": false,
-  "allJobsAccepted": true
+  "answerCount": 1,
+  "requestCreated": true,
+  "allJobsAccepted": false,
+  "answers": [
+    0
+  ],
+  "state": "ESCALATED",
+  "needs": [
+    "indoor fuel"
+  ],
+  "ownerAssigned": false,
+  "otherDeliveryStates": [
+    "failed",
+    "superseded",
+    "failed",
+    "failed"
+  ],
+  "timers": [
+    "accepted",
+    "accepted"
+  ],
+  "transitions": [
+    "REQUESTED",
+    "RETRY_PENDING",
+    "ESCALATED"
+  ],
+  "timerRuns": [
+    [
+      "check",
+      "SUCCEEDED"
+    ],
+    [
+      "response",
+      "SUCCEEDED"
+    ]
+  ]
 }
