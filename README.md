@@ -1,54 +1,62 @@
 # SafeNight
-**Warmth Without Silent Danger** · Winter Safety and Worker Welfare  
-WeMakeDevs AWS Winter Hacks 2026 · Python 3.12 · AWS SAM · **Live in AWS Mumbai · Single-worker Telegram delivery verified**
+**Warmth Without Silent Danger**
 
-A night guard can know that an indoor brazier is dangerous and still have no other way to keep warm. SafeNight asks about heating and bedding in English or Hindi on Telegram. Each person chooses independently. A worker can report a shortage in Hindi while the supervisor receives the same request in English. A report of missing blankets goes to a named supervisor. If the supervisor stays silent, the backup gets the request. Only the worker can confirm that help arrived.
+Winter Safety and Worker Welfare · AWS Winter Hacks 2026 · Mumbai, India
 
-The prototype targets night guards and workers in employer-provided housing. It cannot detect gas, diagnose exposure, dispatch responders or verify physical delivery. Telegram access and adoption remain open questions. [Evidence](docs/PROBLEM_VALIDATION.md) · [Demo storyboard](docs/DEMO_SCRIPT.md) · [Build status](BUILD_STATUS.md)
+A night guard may know that burning charcoal indoors is dangerous and still have no blanket. SafeNight gives workers a private way to report that shortage in Hindi or English. A supervisor can accept responsibility and report delivery. **Only the worker can confirm that help arrived.**
 
-**Deployed in Mumbai** · All 14 stack resources reached CREATE_COMPLETE. [HTTPS tests](docs/HTTP_EVIDENCE.json) confirmed secret rejection, payload validation and handling of an unregistered private sender. The authenticated Telegram webhook delivered Hindi text, inline buttons and a nine-second MP3 to one approved worker account. [Telegram verification](docs/TELEGRAM_EVIDENCE.json). The first answer reported indoor fuel. Both live timers succeeded and the request reached ESCALATED. No supervisor was assigned, so delivery failed and the request remains open.
+[Read the final audit](docs/FINAL_READINESS_REPORT.md) · [Inspect AWS evidence](docs/HEALTH.json) · [Review the demo plan](docs/DEMO_SCRIPT.md)
 
-**AWS evidence · 18 December 2026** · A live Mumbai Standard execution ran two timed Lambda invocations against a synthetic DynamoDB record. An outdated deadline left the newer request awaiting confirmation and created zero notifications. Polly generated a 29,353-byte Hindi MP3, and S3 returned matching bytes. [Redacted AWS history](docs/AWS_EVIDENCE.json) · [Verification notes](docs/LIVE_TESTS.md). The three-person Telegram demonstration remains unverified. [Engineering audit](docs/AUDIT.md) · [Submission draft](docs/SUBMISSION.md)
+## What actually ran
 
-## Choose your language
+| Evidence | Result |
+|---|---|
+| [One worker on Telegram](docs/LIVE_TESTS.md) | Received Hindi prompts and audio. A later English session completed the same questionnaire. |
+| [Mumbai deployment](docs/HEALTH.json) | 14 stack resources. HTTPS authentication checked. Recurring schedule disabled. |
+| [Four AWS timer executions](docs/AWS_EVIDENCE.json) | Two synthetic runs tested outdated deadlines. Two additional executions ran on the worker-only site. |
+| [Both languages](docs/BILINGUAL_EVIDENCE.json) | Telegram accepted Raveena through the webhook and a separate Aditi test attachment. Playback quality remains unverified. |
+| [37 local tests](docs/TEST_REPORT.md) | Includes concurrent handlers, replay, retries, rejection and simulated cross-language closure. |
+| **Pending live** | Two consenting supervisors, actual alert receipt, worker-confirmed closure and a recorded demo. |
 
-Send `/start` or `/language` in your approved private chat. Select **English** (en-IN, Raveena) or **हिन्दी** (hi-IN, Aditi). Both voices use Polly Standard. Use `/check` to resume the current question or `/status` to see the existing request in your selected language. Switching does not answer a question or close a request.
+### A worker reports indoor fuel
 
-| English | हिन्दी | Effect |
-|---|---|---|
-| Check | जाँच | Start or resume the nightly questions |
-| Request help | मदद माँगें | Request alternative warmth |
-| Emergency | आपातकाल | Show immediate instructions |
-| Still needed | अभी भी ज़रूरत है | Reopen a reported delivery |
+<img src="docs/images/worker-check.png" width="340" alt="Original Hindi Telegram session showing a heating question, an audio attachment, preventive guidance and a recorded assistance request">
 
-[English catalog](src/en-IN.json) · [Hindi catalog](src/hi-IN.json) · [Worker verification](docs/BILINGUAL_EVIDENCE.json). Telegram accepted the English welcome through the webhook and a Hindi sample through a separate worker-only delivery test. The mixed-language handoff has passed local simulation. The live test still needs two consenting supervisors.
+This original pre-upgrade screenshot shows preventive guidance and a request acknowledgement. The request reached ESCALATED. No supervisor was assigned, so no supervisor received it. The case remains open. The current worker-only test configuration cannot arrange assistance.
 
-## One staged night
-1. Each administrator-approved participant starts a private chat. The worker uses `/check` or receives a scheduled check. Polly reads each question and Telegram displays the same text.
-2. The worker answers **No → Adequate warm bedding → No**. The third answer opens a blanket request. An indoor fuel report triggers preventive guidance immediately. Unknown answers stay unverified.
-3. The primary can accept responsibility or report delivery. In demo mode, silence triggers a reminder after 15 seconds and escalation after another 15 seconds. These are staged intervals.
-4. The worker confirms or reopens the request. Silence leaves it unresolved. `/emergency` bypasses the questionnaire. `/request`, `/status`, `/help` and supervisor `/pending` support follow-up.
+## How a staged handoff works
+
+1. In a registered private chat, use `/start` or `/language` to choose **English** (Raveena) or **हिन्दी** (Aditi). Everyone chooses independently.
+2. The worker uses `/check` to answer three questions about fuel, alternatives and bedding. Unknown answers remain unverified. `/request` asks for help directly.
+3. A shortage creates an assignment. In demo mode, two 15-second waits separate the primary notification, reminder and backup escalation. Actual delivery includes processing time. These intervals have no validated emergency meaning.
+4. Supervisors use `/pending`. Workers use `/status`. A worker can reject a reported delivery and reopen the request. Silence cannot close it.
+5. `/emergency` provides immediate guidance outside the questionnaire. SafeNight cannot detect carbon monoxide, diagnose exposure, call responders or verify physical delivery.
 
 ## Architecture
+
 ```mermaid
 flowchart LR
-  W[Worker] <--> T[Telegram]
-  P[Primary and backup] <--> T
-  T --> H[HTTP API] --> L[Lambda]
-  L --> R[Render for recipient] --> T
-  J[English and Hindi JSON] --> R
-  E[Scheduler · disabled] --> L
-  L <--> D[(DynamoDB)]
-  L <--> F[Step Functions Standard]
-  R --> A[Polly Standard · Raveena and Aditi]
-  R <--> S[(S3 · MP3 and Telegram file IDs)]
-  L --> K[SSM SecureString]
-  L --> C[CloudWatch]
+    W[Worker] <--> T[Telegram]
+    P[Primary and backup] <--> T
+    T --> H[HTTP API] --> L[Lambda]
+    E[Scheduler · disabled] --> L
+    L <--> D[(DynamoDB)]
+    L <--> F[Step Functions Standard]
+    L --> R[Recipient language]
+    R --> T
+    R --> A[Polly Standard]
+    R <--> S[(S3 audio and file IDs)]
+    L --> K[SSM SecureString]
+    L --> C[CloudWatch Logs]
 ```
-SAM and CloudFormation define AWS resources and IAM roles. [Architecture](docs/ARCHITECTURE.md) · [Records and consistency](docs/DATA_MODEL.md) · [Decisions](docs/adr/)
 
-## Run locally
-From the repository root in PowerShell with uv, Python 3.12 and Git installed, run
+The Lambda handler checks identity and role. A conditional DynamoDB write records the decision and outgoing jobs together. Standard workflows carry a version back to Lambda after waiting. A late button or timeout must still match the current state. Telegram acceptance and the database write are separate, so a retry can repeat a message.
+
+[Service choices](docs/ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [Decision records](docs/adr/) · [Security](docs/SECURITY.md) · [Product evidence](docs/PROBLEM_VALIDATION.md)
+
+## Reproduce the local checks
+
+Use Python 3.12, Git and uv. From the repository root in PowerShell run
 
 ```powershell
 uv venv .tools --python 3.12
@@ -56,19 +64,20 @@ uv pip install --python .tools/Scripts/python.exe -r requirements-dev.txt
 $env:Path = "$PWD\.tools\Scripts;$env:Path"
 python -m pytest -q
 ruff check --select E4,E7,E9,F src tests scripts
+ruff format --check src tests scripts
 python scripts/benchmark.py
 python scripts/scan.py
 sam validate --lint --region ap-south-1
 ```
 
-The 32 local tests include a simulated DynamoDB handoff. [Test results](docs/TEST_REPORT.md) · [Benchmarks](docs/BENCHMARKS.md). A private Telegram screenshot confirms receipt. It contains an enrollment code and is excluded from Git. No end-to-end video has been recorded.
+Run the Git scanner in a checkout with history. Unit tests and the benchmark use local fixtures. For a separate authorized AWS deployment, read the [IAM guide](docs/iam/README.md) and [deployment and cleanup procedure](docs/DEPLOYMENT.md). Live verification requires consent and a dedicated bot. Never commit credentials or chat IDs.
 
-[Deployment and Telegram enrollment](docs/DEPLOYMENT.md) requires a scoped AWS identity, a dedicated test bot and three consenting test users. The demo allowance is $0.25 with scheduling disabled. [Cost assumptions](docs/COST_ANALYSIS.md) · [Security](docs/SECURITY.md)
+The demo estimate is **$0.25** under a $2 planning ceiling. Actual charges are unknown. The current serial scheduler and one-trio data model are unsuitable for large fleets. [Cost model](docs/COST_ANALYSIS.md) · [Capacity projections](docs/SCALING.md) · [Known limits](docs/LIMITATIONS.md)
 
-## Before a pilot
-Verify the three-account flow, obtain independent safety review in both languages, validate access with workers and split the bounded demo record into separately retained items. [Known limits](docs/LIMITATIONS.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+## Submission and authorship
 
-## Author
-[Bala Praharsha Mannepalli](https://github.com/balapraharsha) · B.Tech in Computer Science and Engineering, Artificial Intelligence specialization · BS in Data Science, IIT Madras. Interests include AI/ML engineering, cloud computing, distributed systems and applied problem-solving.
+[Judge profile](docs/PROJECT_PROFILE.md) · [Submission copy](docs/SUBMISSION.md) · [Acceptance checklist](docs/MANUAL_ACCEPTANCE.md) · [Interview guide](docs/ENGINEERING_INTERVIEW.md)
 
-Bala directed the problem definition, AWS constraints and workflow requirements. Codex generated the implementation, tests and documentation. [Contributions](docs/CONTRIBUTIONS.md) · [AI disclosure](docs/AI_DISCLOSURE.md)
+[Bala Praharsha Mannepalli](https://github.com/balapraharsha) directed the problem, requirements, budget and verification priorities. B.Tech in Computer Science and Engineering, Artificial Intelligence specialization · BS in Data Science, IIT Madras. Interests include AI/ML engineering, cloud computing, distributed systems and applied problem-solving.
+
+OpenAI Codex assisted with implementation, deployment, tests and documentation. [Contributions](docs/CONTRIBUTIONS.md) · [AI disclosure](docs/AI_DISCLOSURE.md). The author has not selected a repository license. No open-source grant is implied.

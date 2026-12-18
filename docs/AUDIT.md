@@ -1,21 +1,27 @@
-# Independent-style engineering assessment
-18 December 2026 · **NOT READY**
+# Five independent review perspectives
 
-## Five material weaknesses
-1. **Deployment evidence.** The non-root profile created all 14 resources after a stage tagging permission correction. A [live workflow](LIVE_TESTS.md) succeeded. One worker received the welcome audio. Supervisor delivery, independent bucket controls and actual charges remain unverified.
-2. **First audio delivery.** Missing objects can return 403 without [bucket listing permission](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html). Added ListBucket only for the dedicated audio bucket. First playback and Hindi review remain outstanding.
-3. **Failure recovery.** A failed execution start previously returned success. It now surfaces for retry with deterministic execution identity. Obsolete controls are suppressed before retry. A crash after acceptance can still duplicate a send. Four exhausted claims need operator investigation. Emergency text may repeat on webhook redelivery.
-4. **Conflicting actions.** Added concurrent revision tests, strict action shape, older-date protection and a fix for reopening a confirmed need on later neutral answers. Test real DynamoDB contention before expanding.
-5. **Scale and retention.** The one-trio aggregate rewrites growing history and eventually reaches the item limit. Restrict the demo to synthetic data, inspect item size and delete after review. There is no field adoption or outcome evidence.
+18 December 2026 · Qualitative assessment by Codex using five review lenses. No external judging, award, selection forecasts or participant interviews.
 
-## Subjective judging assessment
-|Criterion|Score / 5|Reason|
-|---|---:|---|
-|Idea and impact|4|Confirmation addresses a concrete gap. Target adoption remains unverified.|
-|AWS integration|3|Real timer, persistence and audio evidence. The HTTP endpoint passed three live checks. One Telegram delivery is documented. The full handoff remains open.|
-|Design and usability|3|Hindi audio and buttons support access. One private chat screenshot confirms receipt. Audio comprehension remains untested.|
-|Execution|3|Working local transitions and adversarial tests. Recovery still depends on operators.|
-|Demo video|0|No recording exists.|
+| Perspective | Strongest evidence | Weakness and consequence | Recommended decision |
+|---|---|---|---|
+| Innovation judge | The [workflow](../src/domain.py) separates acceptance, reported delivery and worker confirmation across languages. | Transfer has only been simulated. A group could implement similar procedures manually. | Lead with the blanket shortage and show the worker reopening a case. Avoid novelty or mortality claims. |
+| AWS solutions architect | [14 resources](HEALTH.json), bounded timers and inline code match. | Direct IAM and bucket controls were denied. One shared role boundary covers the union of runtime needs. | Review role policies, attached boundaries and bucket settings independently. Restrict the bootstrap API paths before wider use. |
+| Product designer | [Actual original check](images/worker-check.png) shows Hindi buttons, MP3 and an immediate warning. | No independent native-language review or observed use by the target population. An audio attachment still requires playback. | Test comprehension and privacy on shared devices. Keep the distinction between recorded and received explicit. |
+| Reliability engineer | [Regression suite](TEST_REPORT.md) covers stale revisions, retries, duplicate actions and confirmation. | A failed send can exhaust retries or need manual reconciliation. One growing aggregate and synchronous delivery limit capacity. | Test outage recovery on a consented site, document operator duties and measure record growth before a pilot. |
+| Amazon technical interviewer | [Engineering guide](ENGINEERING_INTERVIEW.md) links concrete failure cases to decisions. | Local benchmark repetition can be mistaken for production capacity. Individual contribution claims need evidence. | Walk through one failing test and the conditional write. State exactly which steps the author directed or personally observed. |
 
-## Security review
-No matching credentials in the repository pattern scan. It covers selected AWS keys, bot tokens and private keys in working files and Git patches. It cannot rule out arbitrary secrets. The named non-root deployment user was verified via STS. Inspect generated SAM role policies, confirm all four S3 public access settings and log retention, rotate any exposed secrets and check redacted error logs before recording. The live endpoint rejected the incorrect secret with HTTP 403. Participant registration and teardown remain untested.
+## Five release risks in priority order
+
+1. **Submission blocker** · Two consenting supervisors and a live cross-language resolution are missing.
+2. **Submission blocker** · No final recording or verified official rules checklist. The storyboard is a plan.
+3. **Publication decision** · Review the Git author address, license choice and screenshot permissions. Do not push the existing history without review.
+4. **Operational risk** · Access controls are only partially verified. Billing, effective IAM and bucket inspection need a privileged reviewer.
+5. **Pilot risk** · Establish staffing, supplies, private access, script review, recovery ownership and a capacity limit. The present demo cannot guarantee assistance.
+
+## Five competition criteria
+
+- **Idea and impact** · Credible hazard, plausible intervention, no field-effect evidence.
+- **AWS integration** · Real infrastructure and timer evidence. Independent control review is incomplete.
+- **Design and usability** · Bilingual structured choices and audio. User research remains pending.
+- **Execution** · Working deployment, repeatable local tests, missing three-person proof.
+- **Demo video** · Narration and shot list ready. No finished video.

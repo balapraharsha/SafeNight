@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-18T10:42:16.948907+00:00",
+  "region": "ap-south-1",
+  "status": "UPDATE_COMPLETE",
+  "resources": {
+    "Api": "CREATE_COMPLETE",
+    "ApiApiGatewayDefaultStage": "CREATE_COMPLETE",
+    "Audio": "CREATE_COMPLETE",
+    "Bot": "UPDATE_COMPLETE",
+    "BotHookPermission": "CREATE_COMPLETE",
+    "BotNight": "CREATE_COMPLETE",
+    "BotNightRole": "CREATE_COMPLETE",
+    "BotRole": "CREATE_COMPLETE",
+    "Data": "CREATE_COMPLETE",
+    "Flow": "CREATE_COMPLETE",
+    "FlowRole": "CREATE_COMPLETE",
+    "HookIntegration": "CREATE_COMPLETE",
+    "HookRoute": "CREATE_COMPLETE",
+    "Logs": "CREATE_COMPLETE"
+  },
+  "schedule": "DISABLED",
+  "timezone": "Asia/Kolkata",
+  "webhookMatches": true,
+  "pending": 0,
+  "recentError": false,
+  "wrongSecret": 403,
+  "malformed": 400,
+  "secureStrings": [
+    "SecureString",
+    "SecureString"
+  ],
+  "retentionDays": 3,
+  "bucketControls": "AccessDenied",
+  "bucketPolicy": "AccessDenied",
+  "anonymousList": 403,
+  "boundary": "AccessDenied",
+  "executions": [
+    "SUCCEEDED",
+    "SUCCEEDED",
+    "SUCCEEDED",
+    "SUCCEEDED"
+  ],
+  "costByTag": "AccessDeniedException",
+  "mediaAcknowledged": 200,
+  "costQueryUTC": "2026-12-18T10:36:47.639659+00:00",
+  "stackLastUpdate": "2026-12-18T10:41:41.338000+00:00",
+  "anonymousAudioHead": 403,
+  "declaredBoundaries": true,
+  "declaredS3Controls": {
+    "BlockPublicAcls": true,
+    "BlockPublicPolicy": true,
+    "IgnorePublicAcls": true,
+    "RestrictPublicBuckets": true
+  },
+  "matchesBundle": true
+}

@@ -1,4 +1,6 @@
-# SafeNight submission draft
+# SafeNight — Warmth Without Silent Danger
+
+Winter Safety and Worker Welfare · Bala Praharsha Mannepalli
 
 ## Elevator pitch • 50 words
 SafeNight helps night guards request safer warmth using bilingual Telegram audio and buttons. When a worker reports missing blankets, a supervisor receives the request. Silence triggers a reminder and backup escalation. Only the worker can confirm delivery. The prototype uses AWS to keep unresolved needs visible after a missed response.
@@ -10,6 +12,14 @@ A private Telegram check asks about indoor fuel, alternative warmth and bedding.
 
 AWS Lambda processes authenticated updates. DynamoDB records decisions and notification attempts. Step Functions manages deadlines while Polly and S3 supply reusable audio. Local simulations exercise repeated answers, late responses and competing updates. Live timers passed. One worker received Hindi Telegram audio. The prototype cannot detect carbon monoxide or summon responders. Worker adoption and effectiveness remain open questions.
 
+## Problem and intended impact
+
+Charcoal heating in an enclosed sleeping area can expose workers to carbon monoxide. A guard without enough bedding may lack a practical alternative. SafeNight makes the request for warmth visible to an assigned person and keeps it open for worker feedback. A pilot would measure unresolved needs, time to acknowledgement and worker-confirmed receipt. No actual improvement in health outcomes has been established. [Sources and comparison](PROBLEM_VALIDATION.md)
+
+## Innovation
+
+A Hindi-speaking worker and an English-speaking supervisor can act on the same versioned request. A response deadline changes ownership, while a supervisor's delivery report changes who must answer next. Rejection invalidates the old buttons. This combines language access with a specific accountability rule.
+
 ## Technical description and AWS choices
 
 An operator enrolls three consenting private chat identities in a conditional DynamoDB transaction. Each participant activates their own chat through /start. The HTTP API supplies the HTTPS endpoint and throttling. Lambda authenticates the Telegram secret and validates the sender before reading site membership. Emergency guidance precedes workflow writes. Inline answers carry a question index and date. Delivery controls carry a request version.
@@ -18,11 +28,15 @@ The Python transition function returns changes and outgoing jobs. DynamoDB on-de
 
 Scheduler supplies one disabled local-time trigger. Polly Standard voices fixed English and Hindi scripts. Private S3 stores MP3s and bot-specific Telegram file IDs. A shared request version keeps the same ownership and confirmation rules across languages. SSM isolates bot and webhook secrets from the template. IAM separates runtime authority from deployment. Three-day CloudWatch logs limit retention. SAM describes the resources for CloudFormation.
 
+## Verification and credits
+
+One worker received a Hindi check, selected English and completed the questionnaire. The case escalated without an assigned recipient. End-to-end supervisor receipt and worker confirmation are demonstrated in local tests only. The service cannot dispatch responders. OpenAI Codex assisted with coding, infrastructure, deployment, validation and writing. [Contributions and tools](CONTRIBUTIONS.md)
+
 ## Recording checklist
 - [ ] Confirm consent, hide names, chat IDs, account identifiers, webhook details and console notifications.
 - [ ] Show “Staged delivery • 15-second demo intervals” throughout. Use a fresh synthetic trio or a new local date.
 - [ ] Capture playback and three answers, then primary silence, reminder and backup receipt. Preserve timestamps.
 - [ ] Capture the backup report, worker prompt and separate confirmation. Show the redacted request state and audit.
 - [ ] Match reminder and timeout events to the same Standard execution. Show completed executions separately from confirmed receipt.
-- [ ] Show emergency text without calling anyone. Follow the [160-second script](DEMO_SCRIPT.md).
+- [ ] Show emergency text without calling anyone. Follow the [168-second script](DEMO_SCRIPT.md).
 - [ ] Check sound, captions, redactions and official duration limits. Add genuine evidence to README only after review.

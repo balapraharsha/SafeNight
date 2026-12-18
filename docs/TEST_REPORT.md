@@ -24,3 +24,18 @@ Pre-upgrade run on 18 December 2026 · 24 passed in 5.11 seconds. Ruff E4/E7/E9/
 32 tests passed on 18 December 2026. Eight new pytest cases cover two onboarding and normal questionnaire paths, invalid and stale selections, recipient-specific escalation, worker rejection and final confirmation, a persisted mid-check switch over an escalated request, both emergency paths, file-ID reuse and catalog parity. The original normal-result assertion now checks the language-independent result key. The two-language tests use local simulations including Moto. The three-role flow has no live verification.
 
 The packaged handler was also imported locally and exercised for language selection and the English first question. CloudFormation updated the existing stack. See [worker evidence](BILINGUAL_EVIDENCE.json) for the separate live scope.
+
+## Final defect audit
+All five additional regression tests failed against the previous implementation. After the corrections the suite passed 37 cases.
+
+| Reproduced problem | Regression check |
+|---|---|
+| Failed confirmation follow-up could reach backup after closure | Retry now checks both pending state and request version |
+| Failed incomplete-check warning could reach primary after completion | Retry now checks date and remaining answers |
+| Reassigned recipient could receive an old site's delivery | Require active site membership at dispatch |
+| Unsupported private media prompted unnecessary webhook retries | Acknowledge ignored content without database access |
+| A failed emergency guidance send prevented alert processing | Still attempt the independent alert and return a retryable status |
+
+The packaging check also compares syntax trees before and after escaping Unicode. A processed-template mismatch was observed and corrected. The final embedded code matched the CloudFormation response. This does not establish post-fix audio playback.
+
+Remaining gaps include integrated delivery to two real supervisors, real IAM binding inspection, production-level contention, replay after a crash between Telegram acceptance and recording it, timer exhaustion, long-term item growth, cold starts under load, clinical review and actual teardown. No line coverage percentage was measured.

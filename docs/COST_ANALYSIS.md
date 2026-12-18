@@ -20,3 +20,8 @@ Rechecked public AWS pricing on 18 December 2026. At the previously retrieved Mu
 
 ## Two-language allowance
 The two greetings and three questions per language total 310 Hindi and 332 English Unicode characters. At the documented Polly Standard rate, one synthesis of all ten scripts is approximately $0.00257 before any credits. This fits inside the original $0.01 voice allowance. The existing S3 bucket stores cached MP3s and Telegram file IDs. Small extra S3 requests and preference writes use the existing requests allowance. No new service or recurring job was added. The $0.25 estimate remains a plan against the $2 ceiling. Actual charges were not measured.
+
+## Release audit
+The Project=SafeNight filtered [Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/) request returned AccessDeniedException. No usage total was retrieved. The published primary-view price is $0.01 per request. Reserving a cent for the attempted query still leaves the planning total well below $2. The estimate is not a statement of available credits. A privileged reviewer should check the Mumbai service breakdown and cost allocation tag activation, then reconcile any untagged resources. Keep scheduling disabled and review idle storage after judging.
+
+[100, 1,000 and 10,000 worker scenarios](SCALING.md) model projected use. No load test or extra provisioning was performed.

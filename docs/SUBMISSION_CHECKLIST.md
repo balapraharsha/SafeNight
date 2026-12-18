@@ -1,17 +1,32 @@
-# SUBMISSION CHECKLIST
+# Submission checklist
 
-- [x] Local code, architecture, negative tests and benchmark reviewed.
-- [x] Judge review identified the missing three-party recording.
-- [x] Engineer review identified aggregate growth and delivery replay risks.
-- [x] Interview review distinguishes synthetic tests from observed service behavior.
-- [x] Verify non-root profile, scheduler state, retention, audio cache and real stale-deadline execution.
-- [x] Resolve stage tagging permission, configure SecureStrings and verify the bot identity.
-- [x] Connect webhook and verify welcome delivery to one consenting Telegram account.
-- [ ] Register the complete trio. The current worker-only test has no supervisor recipients.
-- [ ] Deploy and verify audio, timer intervals, retries, closing authority and cleanup.
-- [ ] Review both languages and emergency guidance, redact evidence, verify event rules and record the demo.
-- [ ] Obtain explicit publication authorization.
+## Prepared locally
+- [x] Title, tagline, 50-word pitch, 150-word summary, technical description and [submission copy](SUBMISSION.md).
+- [x] [Problem evidence and comparisons](PROBLEM_VALIDATION.md), [architecture](ARCHITECTURE.md), decision records, costs and [capacity assumptions](SCALING.md).
+- [x] [Worker screenshot](images/worker-check.png), bilingual file evidence, stack health and redacted timer history.
+- [x] Regression tests, security and Git object scans, professional README, verified contribution boundaries and AI disclosure.
+- [x] [Narration and storyboard](DEMO_SCRIPT.md), [technical interview preparation](ENGINEERING_INTERVIEW.md) and [five perspectives](AUDIT.md).
 
-- [x] Map 40 acceptance scenarios and review the timed benchmark.
-- [x] Prepare [submission copy and recording checklist](SUBMISSION.md).
-- [ ] Complete [deployment evidence checks](DEPLOYMENT.md) before replacing the provisional assessment.
+## Organizer requirements reviewed 18 December 2026
+
+The [Winter Hacks overview](https://www.wemakedevs.org/aws/winter) gives a 17 December 08:00 IST opening and a midnight Sunday 20 December 2026 close. Verify the form countdown and submit well before the cutoff. The earliest local commit is 18 December 14:25 IST. Commit dates do not independently prove when work began.
+
+The [official rules](https://www.wemakedevs.org/aws/winter/rules) require a public repository, an AWS demonstration in a public or unlisted YouTube video shorter than three minutes, and a short writeup. Include tool and dependency credits. Judges rely on the submitted materials. The organizer does not require our three-account acceptance test. It is necessary to claim the full workflow was proven live.
+
+- [ ] Verify age, current student enrollment in India, individual registration, event check-in, AWS Builder Center verification, eligibility and build dates. The interview section has additional conditions, including graduation cohorts and verification timing. Confirm those separately with the organizer. No personal eligibility assessment was performed.
+- [ ] Preserve genuine commit history. Review the author address before pushing. The history-free review archive is not a substitute for the public repository.
+
+## Required before claiming full verification
+- [ ] Obtain two additional participants’ consent for the current worker and approve the existing-site migration, or use an independent consented trio.
+- [ ] Follow the [acceptance protocol](MANUAL_ACCEPTANCE.md). Preserve original timestamps and redact identifiers. Prove actual request receipt, reminder, backup transfer and worker decision.
+- [ ] Confirm playback and comprehension in both languages and obtain independent emergency-script review.
+- [ ] Have an authorized administrator inspect deployed bucket controls, effective IAM, drift and attributable charges. Record the outcome even if billing attribution is unavailable.
+- [ ] Confirm retention and ownership of the existing open test request. Do not discard it to make the demo easier.
+
+## Before sending anything externally
+- [ ] Review the current event rules, eligibility, AI disclosure, allowed services, dates, video limit, accessibility, repository visibility and required links against the actual portal.
+- [ ] Record and review the real demo. Confirm permission for every included screenshot, recording and author detail.
+- [ ] Decide on licensing and commit metadata privacy. No redistribution license was selected. Do not push raw Git history without review.
+- [ ] Re-run tests and scan the release. Test judge access to the approved links from a signed-out session.
+- [ ] Obtain explicit approval to publish or submit. No repository, video or application has been published by this audit.
+- [ ] Leave the schedule disabled. After judging, decide whether to keep the demo or perform [guarded cleanup](DEPLOYMENT.md).
