@@ -75,4 +75,3 @@ def handler(event, context):
         if "headers" not in event:
             raise RuntimeError("workflow failed") from None
         return {"statusCode": 503}
-
