@@ -1,0 +1,16 @@
+.tools/
+.venv/
+.aws-sam/
+.env*
+*.pem
+*.key
+*.local.*
+.aws/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+samconfig.toml
+secrets*
+credentials*
+*.zip
+*.log
