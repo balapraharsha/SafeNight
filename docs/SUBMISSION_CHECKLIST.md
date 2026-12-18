@@ -9,7 +9,7 @@
 - [x] Connect webhook and verify welcome delivery to one consenting Telegram account.
 - [ ] Register the complete trio. The current worker-only test has no supervisor recipients.
 - [ ] Deploy and verify audio, timer intervals, retries, closing authority and cleanup.
-- [ ] Review Hindi guidance, redact evidence, verify event rules and record the demo.
+- [ ] Review both languages and emergency guidance, redact evidence, verify event rules and record the demo.
 - [ ] Obtain explicit publication authorization.
 
 - [x] Map 40 acceptance scenarios and review the timed benchmark.

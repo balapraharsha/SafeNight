@@ -2,13 +2,26 @@
 **Warmth Without Silent Danger** · Winter Safety and Worker Welfare  
 WeMakeDevs AWS Winter Hacks 2026 · Python 3.12 · AWS SAM · **Live in AWS Mumbai · Single-worker Telegram delivery verified**
 
-A night guard can know that an indoor brazier is dangerous and still have no other way to keep warm. SafeNight asks about heating and bedding in Hindi over Telegram. A report of missing blankets goes to a named supervisor. If the supervisor stays silent, the backup gets the request. Only the worker can confirm that help arrived.
+A night guard can know that an indoor brazier is dangerous and still have no other way to keep warm. SafeNight asks about heating and bedding in English or Hindi on Telegram. Each person chooses independently. A worker can report a shortage in Hindi while the supervisor receives the same request in English. A report of missing blankets goes to a named supervisor. If the supervisor stays silent, the backup gets the request. Only the worker can confirm that help arrived.
 
 The prototype targets night guards and workers in employer-provided housing. It cannot detect gas, diagnose exposure, dispatch responders or verify physical delivery. Telegram access and adoption remain open questions. [Evidence](docs/PROBLEM_VALIDATION.md) · [Demo storyboard](docs/DEMO_SCRIPT.md) · [Build status](BUILD_STATUS.md)
 
 **Deployed in Mumbai** · All 14 stack resources reached CREATE_COMPLETE. [HTTPS tests](docs/HTTP_EVIDENCE.json) confirmed secret rejection, payload validation and handling of an unregistered private sender. The authenticated Telegram webhook delivered Hindi text, inline buttons and a nine-second MP3 to one approved worker account. [Telegram verification](docs/TELEGRAM_EVIDENCE.json). The first answer reported indoor fuel. Both live timers succeeded and the request reached ESCALATED. No supervisor was assigned, so delivery failed and the request remains open.
 
 **AWS evidence · 18 December 2026** · A live Mumbai Standard execution ran two timed Lambda invocations against a synthetic DynamoDB record. An outdated deadline left the newer request awaiting confirmation and created zero notifications. Polly generated a 29,353-byte Hindi MP3, and S3 returned matching bytes. [Redacted AWS history](docs/AWS_EVIDENCE.json) · [Verification notes](docs/LIVE_TESTS.md). The three-person Telegram demonstration remains unverified. [Engineering audit](docs/AUDIT.md) · [Submission draft](docs/SUBMISSION.md)
+
+## Choose your language
+
+Send `/start` or `/language` in your approved private chat. Select **English** (en-IN, Raveena) or **हिन्दी** (hi-IN, Aditi). Both voices use Polly Standard. Use `/check` to resume the current question or `/status` to see the existing request in your selected language. Switching does not answer a question or close a request.
+
+| English | हिन्दी | Effect |
+|---|---|---|
+| Check | जाँच | Start or resume the nightly questions |
+| Request help | मदद माँगें | Request alternative warmth |
+| Emergency | आपातकाल | Show immediate instructions |
+| Still needed | अभी भी ज़रूरत है | Reopen a reported delivery |
+
+[English catalog](src/en-IN.json) · [Hindi catalog](src/hi-IN.json) · [Worker verification](docs/BILINGUAL_EVIDENCE.json). Telegram accepted the English welcome through the webhook and a Hindi sample through a separate worker-only delivery test. The mixed-language handoff has passed local simulation. The live test still needs two consenting supervisors.
 
 ## One staged night
 1. Each administrator-approved participant starts a private chat. The worker uses `/check` or receives a scheduled check. Polly reads each question and Telegram displays the same text.
@@ -22,12 +35,13 @@ flowchart LR
   W[Worker] <--> T[Telegram]
   P[Primary and backup] <--> T
   T --> H[HTTP API] --> L[Lambda]
-  L --> T
+  L --> R[Render for recipient] --> T
+  J[English and Hindi JSON] --> R
   E[Scheduler · disabled] --> L
   L <--> D[(DynamoDB)]
   L <--> F[Step Functions Standard]
-  L --> A[Polly]
-  L <--> S[(Private S3)]
+  R --> A[Polly Standard · Raveena and Aditi]
+  R <--> S[(S3 · MP3 and Telegram file IDs)]
   L --> K[SSM SecureString]
   L --> C[CloudWatch]
 ```
@@ -47,12 +61,12 @@ python scripts/scan.py
 sam validate --lint --region ap-south-1
 ```
 
-The 24 local tests include a simulated DynamoDB handoff. [Test results](docs/TEST_REPORT.md) · [Benchmarks](docs/BENCHMARKS.md). A private Telegram screenshot confirms receipt. It contains an enrollment code and is excluded from Git. No end-to-end video has been recorded.
+The 32 local tests include a simulated DynamoDB handoff. [Test results](docs/TEST_REPORT.md) · [Benchmarks](docs/BENCHMARKS.md). A private Telegram screenshot confirms receipt. It contains an enrollment code and is excluded from Git. No end-to-end video has been recorded.
 
 [Deployment and Telegram enrollment](docs/DEPLOYMENT.md) requires a scoped AWS identity, a dedicated test bot and three consenting test users. The demo allowance is $0.25 with scheduling disabled. [Cost assumptions](docs/COST_ANALYSIS.md) · [Security](docs/SECURITY.md)
 
 ## Before a pilot
-Verify the three-account flow, obtain Hindi safety review, validate access with workers and split the bounded demo record into separately retained items. [Known limits](docs/LIMITATIONS.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+Verify the three-account flow, obtain independent safety review in both languages, validate access with workers and split the bounded demo record into separately retained items. [Known limits](docs/LIMITATIONS.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
 
 ## Author
 [Bala Praharsha Mannepalli](https://github.com/balapraharsha) · B.Tech in Computer Science and Engineering, Artificial Intelligence specialization · BS in Data Science, IIT Madras. Interests include AI/ML engineering, cloud computing, distributed systems and applied problem-solving.

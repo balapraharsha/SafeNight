@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-18T10:11:41.634381+00:00",
+  "region": "ap-south-1",
+  "stack": "UPDATE_COMPLETE",
+  "schedule": "DISABLED",
+  "unchangedAtDeployment": true,
+  "workerAnswers": 3,
+  "requestState": "ESCALATED",
+  "webhookMatches": true,
+  "language": "en-IN",
+  "workerJobs": [
+    {
+      "locale": "hi-IN",
+      "audio": "none",
+      "status": "accepted"
+    },
+    {
+      "locale": "en-IN",
+      "audio": "uploaded",
+      "status": "accepted"
+    },
+    {
+      "locale": "en-IN",
+      "audio": "uploaded",
+      "status": "accepted"
+    },
+    {
+      "locale": "en-IN",
+      "audio": "uploaded",
+      "status": "accepted"
+    },
+    {
+      "locale": "en-IN",
+      "audio": "none",
+      "status": "accepted"
+    }
+  ],
+  "welcomeFiles": {
+    "en-IN": {
+      "voice": "Raveena",
+      "cachedBytes": 28413,
+      "telegramFileBytes": 28413
+    },
+    "hi-IN": {
+      "voice": "Aditi",
+      "cachedBytes": 39541,
+      "telegramFileBytes": 39541
+    }
+  },
+  "hindiSample": "Direct worker-only delivery test via bot.send, separate from webhook",
+  "liveSupervisorHandoff": false
+}

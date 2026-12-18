@@ -18,4 +18,9 @@ Windows, Python 3.12.13. The original 15 pytest cases passed before changes. Run
 |39–40|Malformed JSON is rejected. Captured emergency stdout is empty. CloudWatch and third-party error paths remain unverified.|
 
 Additional coverage checks default profile exclusion through code review, root/account/region rejection through tests, malformed actions, superseded controls and out-of-order dates. SAM lint checks structure only. These tests are local. See [live AWS checks](LIVE_TESTS.md) for the separate deployment evidence.
-Final run on 18 December 2026 · 24 passed in 5.11 seconds. Ruff E4/E7/E9/F and format checks passed.
+Pre-upgrade run on 18 December 2026 · 24 passed in 5.11 seconds. Ruff E4/E7/E9/F and format checks passed.
+
+## Bilingual regression run
+32 tests passed on 18 December 2026. Eight new pytest cases cover two onboarding and normal questionnaire paths, invalid and stale selections, recipient-specific escalation, worker rejection and final confirmation, a persisted mid-check switch over an escalated request, both emergency paths, file-ID reuse and catalog parity. The original normal-result assertion now checks the language-independent result key. The two-language tests use local simulations including Moto. The three-role flow has no live verification.
+
+The packaged handler was also imported locally and exercised for language selection and the English first question. CloudFormation updated the existing stack. See [worker evidence](BILINGUAL_EVIDENCE.json) for the separate live scope.

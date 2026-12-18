@@ -20,3 +20,18 @@ The original screenshot is held locally outside version control because it inclu
 
 ## Worker hazard branch
 The 09:57:45 UTC snapshot shows one answer, indoor fuel. The Telegram screenshot shows preventive guidance, a request acknowledgement and question two. Both the check and response executions succeeded. DynamoDB recorded REQUESTED → RETRY_PENDING → ESCALATED. No supervisor account was enrolled. Failed or superseded notifications do not establish receipt. The request remains unresolved. The private screenshot SHA-256 is 6d3358722510fa7f613c2c64692b7ba2be0929a2f888f935a962410b17853a4c.
+
+## Bilingual preflight · 18 December 2026
+Read-only verification using the non-root deployment profile in ap-south-1 at 10:00 UTC. Polly DescribeVoices included additional language codes.
+
+| Requested locale | Standard | Neural |
+|---|---|---|
+| English (en-IN) | Raveena, Aditi | Kajal |
+| Hindi (hi-IN) | Aditi | Kajal |
+
+This verifies voice availability only. The current Hindi delivery evidence does not establish English synthesis, language switching or recipient-specific delivery. This snapshot predates the bilingual deployment. The scheduler was disabled. The worker-only site had one answer, zero supervisor identities and an unresolved ESCALATED indoor fuel request. No worker receipt was recorded.
+
+## Bilingual release · 18 December 2026
+The non-root deployment updated the existing Lambda in place. Request, questionnaire and roles matched before and immediately after deployment. A later worker session selected English and completed the remaining two answers from the earlier Hindi check. The original indoor-fuel request stayed open in ESCALATED. This was a resumed check across languages, not two fresh live questionnaires.
+
+[Redacted bilingual evidence](BILINGUAL_EVIDENCE.json) records the live English selection and Telegram audio accepts. The English welcome sent via the webhook had 28,413 bytes. A separately labelled Hindi test used the same bot.send function directly with the enrolled worker, leaving the language setting unchanged. Its Aditi MP3 had 39,541 bytes. Telegram getFile returned sizes matching both S3 objects. This verifies acceptance, not human playback. The last observed preference was English. A new Hindi menu selection, actual file-ID reuse in Telegram and the three-person handoff remain unverified live.

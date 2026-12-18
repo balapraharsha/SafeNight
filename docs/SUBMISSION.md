@@ -1,12 +1,12 @@
 # SafeNight submission draft
 
 ## Elevator pitch • 50 words
-SafeNight helps night guards request safer warmth through Hindi audio and Telegram buttons. When a worker reports missing blankets, a supervisor receives the request. Silence triggers a reminder and backup escalation. Only the worker can confirm delivery. The prototype uses AWS to keep unresolved needs visible after a missed response.
+SafeNight helps night guards request safer warmth using bilingual Telegram audio and buttons. When a worker reports missing blankets, a supervisor receives the request. Silence triggers a reminder and backup escalation. Only the worker can confirm delivery. The prototype uses AWS to keep unresolved needs visible after a missed response.
 
 ## Project summary • 150 words
 A warning about indoor charcoal offers little comfort to someone who lacks blankets. SafeNight gives night guards and workers in shared accommodation a way to report that shortage and follow the response.
 
-A private Telegram check asks about indoor fuel, alternative warmth and bedding. Workers can listen to Hindi audio or read the questions. An administrator assigns a primary supervisor and a backup. If the primary stays silent, a timed reminder precedes escalation. A supervisor can report delivery, but only the worker can confirm receipt. Rejection reopens the request. Silence leaves it unresolved.
+A private Telegram check asks about indoor fuel, alternative warmth and bedding. Workers choose English or Hindi independently of their assigned supervisors. An administrator assigns a primary supervisor and a backup. If the primary stays silent, a timed reminder precedes escalation. A supervisor can report delivery, but only the worker can confirm receipt. Rejection reopens the request. Silence leaves it unresolved.
 
 AWS Lambda processes authenticated updates. DynamoDB records decisions and notification attempts. Step Functions manages deadlines while Polly and S3 supply reusable audio. Local simulations exercise repeated answers, late responses and competing updates. Live timers passed. One worker received Hindi Telegram audio. The prototype cannot detect carbon monoxide or summon responders. Worker adoption and effectiveness remain open questions.
 
@@ -16,7 +16,7 @@ An operator enrolls three consenting private chat identities in a conditional Dy
 
 The Python transition function returns changes and outgoing jobs. DynamoDB on-demand stores those together in one conditional site write so a competing handler must reload the winning revision. A short lease bounds concurrent dispatch. Named Standard executions use durable waits without keeping compute active. Confirmation timers can finish with an unresolved request. Inspect the table separately to establish receipt.
 
-Scheduler supplies one disabled local-time trigger. Polly reads fixed Hindi scripts, and private S3 reuses MP3s by content hash. SSM isolates bot and webhook secrets from the template. IAM separates runtime authority from deployment. Three-day CloudWatch logs limit retention. SAM describes the resources for CloudFormation.
+Scheduler supplies one disabled local-time trigger. Polly Standard voices fixed English and Hindi scripts. Private S3 stores MP3s and bot-specific Telegram file IDs. A shared request version keeps the same ownership and confirmation rules across languages. SSM isolates bot and webhook secrets from the template. IAM separates runtime authority from deployment. Three-day CloudWatch logs limit retention. SAM describes the resources for CloudFormation.
 
 ## Recording checklist
 - [ ] Confirm consent, hide names, chat IDs, account identifiers, webhook details and console notifications.
