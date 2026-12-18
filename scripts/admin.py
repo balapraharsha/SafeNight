@@ -15,9 +15,7 @@ STACK = "safenight-demo"
 
 
 def main(action):
-    boto3.setup_default_session(
-        profile_name=os.getenv("AWS_PROFILE", "safenight"), region_name="ap-south-1"
-    )
+    boto3.setup_default_session(profile_name="safenight", region_name="ap-south-1")
     identity = boto3.client("sts").get_caller_identity()
     if identity["Arn"].endswith(":root"):
         raise SystemExit("Use a scoped deployment identity")

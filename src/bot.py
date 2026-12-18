@@ -56,7 +56,9 @@ def api(method, payload):
         delay = 0.25 * 2**attempt
         try:
             with urllib.request.urlopen(request, timeout=2) as r:
-                return json.load(r)["ok"]
+                if json.load(r).get("ok") is True:
+                    return True
+                raise RuntimeError("Telegram rejected delivery")
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 delay = json.load(e).get("parameters", {}).get("retry_after", 1)

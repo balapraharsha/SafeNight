@@ -19,16 +19,21 @@ def scenario():
         act("w", cmd, str(i + 2))
         assert not act("w", cmd, "repeat")
     assert s["request"]["needs"] == ["blankets"]
-    act("clock", "response:4:1", "5")
-    act("clock", "response:4:2", "6")
+    reminder = act("clock", "response:4:1", "5")
+    assert reminder[0]["to"] == "p" and "Reminder" in reminder[0]["text"]
+    escalation = act("clock", "response:4:2", "6")
+    assert escalation[0]["to"] == "b" and s["request"]["owner"] == "b"
     assert not act("p", "give:6", "late")
     act("b", "give:6", "7")
     assert not act("b", "yes:7", "bad")
+    assert s["request"]["state"] == "AWAITING_WORKER_CONFIRMATION"
     act("w", "yes:7", "8")
     assert s["request"]["state"] == CLOSED
     assert sum(a[2] == "REQUESTED" for a in s["audit"]) == 1
 
 
+if not __debug__:
+    raise SystemExit("Assertions required")
 samples = []
 for _ in range(1000):
     start = perf_counter_ns()

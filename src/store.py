@@ -74,15 +74,40 @@ def dispatch(t, s, j, name):
 
 
 def drain(t, site):
+    timer_failed = False
     ledger = read(t, site)["ledger"]
     for name in sorted(
-        (k for k, v in ledger.items() if v["status"] != "accepted"),
+        (k for k, v in ledger.items() if v["status"] not in ("accepted", "superseded")),
         key=lambda k: ("timer" in ledger[k], k),
     ):
         s = read(t, site)
         j = s["ledger"][name]
         now = int(datetime.now().timestamp())
-        if j["status"] == "accepted" or j.get("lease", 0) > now or j["tries"] >= 4:
+        if (
+            j["status"] in ("accepted", "superseded")
+            or j.get("lease", 0) > now
+            or j["tries"] >= 4
+        ):
+            continue
+        # Do not replay obsolete controls after a later transition.
+        req = s.get("request", {})
+        check = s.get("check", {})
+        controls = [
+            data for _, data in j.get("buttons", []) if not data.startswith("/")
+        ]
+        stale = any(
+            (
+                data.split(":")[1:3]
+                != [check.get("day"), str(len(check.get("answers", [])))]
+            )
+            if data.startswith("q:")
+            else data.split(":")[-1] != req.get("v")
+            for data in controls
+        )
+        if stale:
+            j.update(status="superseded", lease=0)
+            if not save(t, s):
+                raise RuntimeError("conflict")
             continue
         j.update(status="attempted", lease=now + 35, tries=j["tries"] + 1)
         if not save(t, s):
@@ -91,6 +116,7 @@ def drain(t, site):
             dispatch(t, s, j, name)
             status = "accepted"
         except Exception:
+            timer_failed |= "timer" in j
             status = "failed"
             print("Delivery pending reconciliation")
         for _ in range(6):
@@ -113,6 +139,8 @@ def drain(t, site):
                 break
         else:
             raise RuntimeError("ledger conflict")
+    if timer_failed:
+        raise RuntimeError("Timer pending retry")
 
 
 def internal(t, event):

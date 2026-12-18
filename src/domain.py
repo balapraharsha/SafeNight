@@ -84,7 +84,12 @@ def transition(s, actor, cmd, key, day, now):
                 ask()
             else:
                 send(p, s["pk"] + " • Worker status unverified. No emergency inferred.")
-        elif r and r["v"] == ref and r["state"] != CLOSED:
+        elif (
+            kind in ("response", "follow", "confirm")
+            and r
+            and r["v"] == ref
+            and r["state"] != CLOSED
+        ):
             if kind == "confirm":
                 if step == "1":
                     send(
@@ -135,6 +140,8 @@ def transition(s, actor, cmd, key, day, now):
         else:
             send(actor, "कोई अनुरोध नहीं • No assignment")
     elif actor == w and cmd == "/check":
+        if c.get("day", "") > day:
+            return []
         if c.get("day") != day:
             c = s["check"] = {"day": day, "answers": [], "id": w + "#" + day}
             timer("check", day)
@@ -162,7 +169,9 @@ def transition(s, actor, cmd, key, day, now):
             )
             if a == h
         ]
-        request(needs)
+        # Only a newly reported need can open another ticket after closure.
+        if j == [0, 2, 1][i]:
+            request(needs[-1:])
         if i == 2:
             unknown = any(a == x for a, x in zip(c["answers"], [2, 3, 2]))
             c["result"] = (
@@ -177,7 +186,12 @@ def transition(s, actor, cmd, key, day, now):
             if unknown:
                 send(p, s["pk"] + " • Some answers unverified.")
         ask()
-    elif r and cmd.endswith(":" + r["v"]) and r["state"] != CLOSED:
+    elif (
+        r
+        and cmd.count(":") == 1
+        and cmd.endswith(":" + r["v"])
+        and r["state"] != CLOSED
+    ):
         action = cmd.split(":")[0]
         if r["state"] == WAIT:
             if actor != w:
