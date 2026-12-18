@@ -1,3 +1,8 @@
 # SafeNight · NOT READY
-Phase 0 · Windows 11, Python 3.12.13, Git 2.56, SAM 1.175, AWS CLI 2.36.49. Approved default account reverified in Mumbai on 18 Dec 2026. Polly lists Aditi and Kajal. No existing matching stack or parameters. Deployment permissions unconfirmed.
-Phase 1 · 3 local tests passed. Live acceptance blocked by missing bot SecureString and approved test accounts. No messages or infrastructure created. Initial planning allowance $0.25 of $2 excluding credits. Continue independent local work.
+18 December 2026 · Local implementation through phase 5. Phase 6 blocked. Phase 7 materials drafted.
+
+Windows 11, Git 2.56, CLI 2.36.49, Python 3.12.13, SAM 1.175. STS confirmed the authorized Mumbai account uses root credentials. Read-only checks found Hindi Aditi and Kajal, zero SafeNight parameters and no matching stacks. No deployment or outbound messages. Use scoped access before provisioning. No Telegram test identities supplied.
+
+Phase 1 live audio acceptance remains blocked. Local checkpoints passed 2 audio tests, 3 with onboarding, 10 with domain behavior, 12 with persistence and 15 with reliability coverage. SAM lint passed. DynamoDB is authoritative. Standard Wait states avoid callback token storage. See [test report](docs/TEST_REPORT.md) and [budget](docs/COST_ANALYSIS.md). Estimated allowance $0.25 of $2. No billing measurement.
+
+Next verify access, enroll consenting accounts, test /start, record the staged flow and verify teardown.

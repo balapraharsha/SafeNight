@@ -187,4 +187,3 @@ if __name__ == "__main__":
         main(sys.argv[1])
     except Exception as error:
         raise SystemExit(type(error).__name__) from None
-
