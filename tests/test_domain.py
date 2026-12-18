@@ -1,5 +1,6 @@
 import pytest
-from domain import transition, CLOSED, WAIT
+
+from domain import CLOSED, WAIT, transition
 
 
 @pytest.fixture

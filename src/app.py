@@ -6,6 +6,7 @@ import re
 import boto3
 
 import bot
+from store import internal, process
 
 
 def table():
@@ -22,14 +23,14 @@ def parse(event):
     uid = (cb or msg)["from"]["id"]
     cmd = cb["data"] if cb else msg["text"]
     if (
-        type(uid) != int
+        type(uid) is not int
         or uid <= 0
         or msg["chat"]["type"] != "private"
         or msg["chat"]["id"] != uid
     ):
         raise ValueError
     if (
-        type(u["update_id"]) != int
+        type(u["update_id"]) is not int
         or not re.fullmatch(r"/[a-z]+|[a-z0-9:]+", cmd)
         or len(cmd) > 64
         or (not cb and not cmd.startswith("/"))
@@ -41,7 +42,7 @@ def parse(event):
 def handler(event, context):
     try:
         if "headers" not in event:
-            return internal(event)
+            return internal(table(), event)
         if not hmac.compare_digest(
             event["headers"].get("x-telegram-bot-api-secret-token", "").encode(),
             bot.secret("hook").encode(),
@@ -75,11 +76,3 @@ def handler(event, context):
             raise RuntimeError("workflow failed") from None
         return {"statusCode": 503}
 
-
-def process(t, site, uid, cmd, key):
-    if cmd == "/start":
-        bot.send(uid, bot.WELCOME, [("जाँच • Check", "/check")], True)
-
-
-def internal(event):
-    raise ValueError

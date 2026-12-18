@@ -38,8 +38,16 @@ Resources:
         Variables:
           TABLE: !Ref Data
           BUCKET: !Ref Audio
+          FLOW: !Sub 'arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow'
           MODE: !Ref Mode
       Events:
+        Night:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 21 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            State: DISABLED
+            Input: '{"scheduled":"<aws.scheduler.scheduled-time>"}'
         Hook:
           Type: HttpApi
           Properties:
@@ -55,6 +63,9 @@ Resources:
               Action: [s3:GetObject, s3:PutObject]
               Resource: !Sub '${Audio.Arn}/*'
             - Effect: Allow
+              Action: states:StartExecution
+              Resource: !Sub 'arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-flow'
+            - Effect: Allow
               Action: polly:SynthesizeSpeech
               Resource: '*'
             - Effect: Allow
@@ -67,9 +78,61 @@ Resources:
     Properties:
       LogGroupName: !Sub '/aws/lambda/${Bot}'
       RetentionInDays: 3
+  Flow:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: !Sub '${AWS::StackName}-flow'
+      Type: STANDARD
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Ref Bot
+      Definition:
+        StartAt: WaitFirst
+        TimeoutSeconds: 172800
+        States:
+          WaitFirst:
+            Type: Wait
+            SecondsPath: $.delay
+            Next: First
+          First:
+            Type: Task
+            Resource: !GetAtt Bot.Arn
+            Parameters:
+              site.$: $.site
+              kind.$: $.kind
+              ref.$: $.ref
+              step: 1
+            ResultPath: null
+            Retry: [{ErrorEquals: [States.ALL], MaxAttempts: 2, IntervalSeconds: 2}]
+            Next: Follow
+          Follow:
+            Type: Choice
+            Choices:
+              - Variable: $.kind
+                StringEquals: follow
+                Next: Done
+            Default: WaitAgain
+          WaitAgain:
+            Type: Wait
+            SecondsPath: $.delay
+            Next: Second
+          Second:
+            Type: Task
+            Resource: !GetAtt Bot.Arn
+            Parameters:
+              site.$: $.site
+              kind.$: $.kind
+              ref.$: $.ref
+              step: 2
+            Retry: [{ErrorEquals: [States.ALL], MaxAttempts: 2, IntervalSeconds: 2}]
+            Next: Done
+          Done:
+            Type: Succeed
 Outputs:
   Webhook:
     Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.amazonaws.com/telegram'
   Table:
     Value: !Ref Data
+
+
 

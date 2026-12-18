@@ -1,0 +1,5 @@
+aws-sam-cli==1.175.0
+pytest
+moto[dynamodb]==5.2.7
+boto3
+ruff

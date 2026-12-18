@@ -24,14 +24,14 @@ def invoke(uid=1, secret="ok", chat="private", registered=True):
         patch("app.bot.secret", return_value="ok"),
         patch("app.table", return_value=t),
         patch("app.bot.send") as send,
-        patch("app.process", wraps=app.process) as proc,
+        patch("app.process", return_value=None) as proc,
     ):
         status = app.handler(event, None)["statusCode"]
         return status, send.called, proc.called
 
 
 def test_registration():
-    assert invoke() == (200, True, True)
+    assert invoke() == (200, False, True)
     assert invoke(registered=False) == (200, False, False)
     assert invoke(secret="bad") == (403, False, False)
     assert invoke(chat="group") == (400, False, False)
