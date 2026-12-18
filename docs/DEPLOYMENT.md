@@ -1,5 +1,5 @@
 # Controlled deployment
-Use a dedicated non-root role in the intended Mumbai account. Set AWS_PROFILE to its local name and SAFENIGHT_ACCOUNT to the independently verified 12-digit ID. Confirm the region and STS identity. Avoid root keys, command-line tokens and shared bots. Never enter credentials into chat. If using IAM Identity Center, configure the profile with aws configure sso and sign in first.
+Use a dedicated non-root role in the intended Mumbai account. Use the dedicated safenight profile and set AWS_PROFILE to safenight and SAFENIGHT_ACCOUNT to the independently verified 12-digit ID. Confirm the region and STS identity. Avoid root keys, command-line tokens and shared bots. Never enter credentials into chat. If using IAM Identity Center, configure the profile with aws configure sso and sign in first.
 
 Use the README environment. Review template.yaml and the cost plan. The deployer needs CloudFormation, packaging S3, scoped IAM role creation and passing, and management permissions for the resources in the template. Confirm /safenight/bot and /safenight/hook are unused. Use a new stack name only after adapting the admin tool.
 
@@ -7,12 +7,16 @@ Use the README environment. Review template.yaml and the cost plan. The deployer
 $env:AWS_PROFILE='safenight'
 $env:AWS_DEFAULT_REGION='ap-south-1'
 $env:SAFENIGHT_ACCOUNT=Read-Host 'Expected account ID'
-$who=aws sts get-caller-identity --output json | ConvertFrom-Json
+$who=aws sts get-caller-identity --profile safenight --output json | ConvertFrom-Json
 if ($who.Account -ne $env:SAFENIGHT_ACCOUNT -or $who.Arn -like '*:root') {throw 'Identity mismatch or root'}
-aws polly describe-voices --language-code hi-IN --include-additional-language-codes
+aws polly describe-voices --profile safenight --region ap-south-1 --language-code hi-IN --include-additional-language-codes
 python scripts/admin.py secrets
-sam validate --lint
-sam deploy --stack-name safenight-demo --resolve-s3 --capabilities CAPABILITY_IAM --tags Project=SafeNight Environment=Demo --confirm-changeset
+python scripts/preflight.py
+if ($LASTEXITCODE -ne 0) {throw 'Preflight blocked'}
+sam validate --lint --profile safenight --region ap-south-1
+if ($LASTEXITCODE -ne 0) {throw 'Invalid template'}
+sam deploy --profile safenight --region ap-south-1 --stack-name safenight-demo --resolve-s3 --capabilities CAPABILITY_IAM --tags Project=SafeNight Environment=Demo --confirm-changeset
+if ($LASTEXITCODE -ne 0) {throw 'Deployment failed'}
 python scripts/admin.py register
 python scripts/admin.py hook
 ```
@@ -23,3 +27,17 @@ Scheduler defaults to 21:00 India time, November through February. Edit Schedule
 
 ## Removal
 Run `python scripts/admin.py cleanup` only for the tagged demo. It disables the schedule, inventories resources and active runs, prompts for stopping, unlinking, deletion and secret removal separately. Verify the bucket and tag before confirmation. Review retained logs, SSM parameters and SAM-managed deployment artifacts separately. Never empty a shared SAM bucket. Cleanup has not been live-tested.
+
+## Permission boundaries derived from template.yaml
+These are review scopes for administrator policy construction. No effective permissions could be tested.
+
+|Principal|Allowed work and boundary|
+|---|---|
+|SAM operator|Create, describe, execute and delete change sets, describe stack events and resources for safenight-demo in ap-south-1. Upload and read only the dedicated artifact prefix. Use an existing controlled packaging bucket with --s3-bucket instead of --resolve-s3 if the managed packaging stack is unavailable. Restrict PassRole to an approved CloudFormation service role when used.|
+|Provisioning role|Manage only the stack resources and tags. Create, inspect, update and remove the Data table, Audio bucket and public access block, HTTP API routes/stage/integration, Bot Lambda and invoke permission, Logs group and retention, Flow Standard definition, Night schedule and generated roles. Restrict IAM role policies and PassRole to project roles with service conditions for Lambda, Scheduler and States. Use permission boundaries on generated roles where required. Review generated names and any create operations without resource-level support in the change set.|
+|Bot runtime|GetItem, PutItem, UpdateItem and Scan on Data. ListBucket on Audio and GetObject/PutObject on its keys. StartExecution on the named flow. GetParameter on the two exact paths. Polly SynthesizeSpeech has no resource ARN. Review SAM-generated CloudWatch write permissions.|
+|Scheduler and States|Invoke only Bot. No table, S3 or bot-token access.|
+|Setup operator|Read stack metadata, describe voices, create and read only the two Standard SecureStrings with necessary managed-key access, and conditionally put registration items in Data. Separate cleanup privileges for stopping demo runs, schedule updates, stack deletion, bucket emptying and optional parameter removal.|
+
+## Live evidence gate
+Record stack events and every logical resource after CREATE_COMPLETE. Check role policies and trust, table billing, API route and throttles, Lambda runtime, architecture and timeout, log retention, all four bucket controls, disabled schedule timezone, Standard type and SecureString metadata. Test a rejected header with no side effects. Verify the actual Telegram webhook and obtain each participant's /start before the staged flow. Record redacted timestamps, execution outcomes and the matching final audit. Do not infer worker receipt from a successful execution.

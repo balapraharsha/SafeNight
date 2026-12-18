@@ -1,8 +1,8 @@
 # SafeNight · NOT READY
-18 December 2026 · Local implementation through phase 5. Phase 6 blocked. Phase 7 materials drafted.
+18 December 2026 · Audit and local failure-mode verification complete. Deployment and live demonstration blocked.
 
-Windows 11, Git 2.56, CLI 2.36.49, Python 3.12.13, SAM 1.175. STS confirmed the authorized Mumbai account uses root credentials. Read-only checks found Hindi Aditi and Kajal, zero SafeNight parameters and no matching stacks. No deployment or outbound messages. Use scoped access before provisioning. No Telegram test identities supplied.
+The required safenight profile was absent from CLI and SDK checks. No fallback to default. Current identity, region, IAM access, deployment inventory and billing cannot be verified. No stack, webhook, participant messages or recurring jobs created by this audit.
 
-Phase 1 live audio acceptance remains blocked. Local checkpoints passed 2 audio tests, 3 with onboarding, 10 with domain behavior, 12 with persistence and 15 with reliability coverage. SAM lint passed. DynamoDB is authoritative. Standard Wait states avoid callback token storage. See [test report](docs/TEST_REPORT.md) and [budget](docs/COST_ANALYSIS.md). Estimated allowance $0.25 of $2. No billing measurement.
+Windows, Python 3.12.13. Original suite 15 passed. Expanded suite 24 passed. SAM template lint, configured Ruff checks and formatting passed. The strengthened 1,000-run domain benchmark completed with median 63.8 µs and p95 71.5 µs. No real waits or networking. See [coverage](docs/TEST_REPORT.md), [benchmark](docs/BENCHMARKS.md) and [engineering assessment](docs/AUDIT.md).
 
-Next verify access, enroll consenting accounts, test /start, record the staged flow and verify teardown.
+Planning allowance $0.25 of $2. Next configure a non-root safenight profile in Mumbai and follow the [deployment guide](docs/DEPLOYMENT.md). Verify every stack resource, enroll approved participants and capture the [staged demo](docs/SUBMISSION.md) before submission.

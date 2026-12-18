@@ -8,3 +8,7 @@
 - [ ] Deploy and verify audio, timer intervals, retries, closing authority and cleanup.
 - [ ] Review Hindi guidance, redact evidence, verify event rules and record the demo.
 - [ ] Obtain explicit publication authorization.
+
+- [x] Map 40 acceptance scenarios and review the timed benchmark.
+- [x] Prepare [submission copy and recording checklist](SUBMISSION.md).
+- [ ] Complete [deployment evidence checks](DEPLOYMENT.md) before replacing the provisional assessment.

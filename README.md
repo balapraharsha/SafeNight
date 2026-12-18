@@ -6,6 +6,8 @@ A night guard can know that an indoor brazier is dangerous and still have no oth
 
 The prototype targets night guards and workers in employer-provided housing. It cannot detect gas, diagnose exposure, dispatch responders or verify physical delivery. Telegram access and adoption remain open questions. [Evidence](docs/PROBLEM_VALIDATION.md) · [Demo storyboard](docs/DEMO_SCRIPT.md) · [Build status](BUILD_STATUS.md)
 
+**Deployment blocked** · The dedicated safenight profile was unavailable on 18 December 2026. No real Telegram screenshots, execution history or live receipts have been captured. [Engineering audit](docs/AUDIT.md) · [Submission draft](docs/SUBMISSION.md)
+
 ## One staged night
 1. Each administrator-approved participant starts a private chat. The worker uses `/check` or receives a scheduled check. Polly reads each question and Telegram displays the same text.
 2. The worker answers **No → Adequate warm bedding → No**. The third answer opens a blanket request. An indoor fuel report triggers preventive guidance immediately. Unknown answers stay unverified.
@@ -43,7 +45,7 @@ python scripts/scan.py
 sam validate --lint --region ap-south-1
 ```
 
-The 15 local tests include a simulated DynamoDB handoff. [Test results](docs/TEST_REPORT.md) · [Benchmarks](docs/BENCHMARKS.md). No live video or screenshots are available.
+The 24 local tests include a simulated DynamoDB handoff. [Test results](docs/TEST_REPORT.md) · [Benchmarks](docs/BENCHMARKS.md). No live video or screenshots are available.
 
 [Deployment and Telegram enrollment](docs/DEPLOYMENT.md) requires a scoped AWS identity, a dedicated test bot and three consenting test users. The demo allowance is $0.25 with scheduling disabled. [Cost assumptions](docs/COST_ANALYSIS.md) · [Security](docs/SECURITY.md)
 
