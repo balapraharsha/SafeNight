@@ -1,7 +1,7 @@
 # Controlled deployment
 Use a dedicated non-root role in the intended Mumbai account. Use the dedicated safenight profile and set AWS_PROFILE to safenight and SAFENIGHT_ACCOUNT to the independently verified 12-digit ID. Confirm the region and STS identity. Avoid root keys, command-line tokens and shared bots. Never enter credentials into chat. If using IAM Identity Center, configure the profile with aws configure sso and sign in first.
 
-Use the README environment. Review template.yaml and the cost plan. The deployer needs CloudFormation, packaging S3, scoped IAM role creation and passing, and management permissions for the resources in the template. Confirm /safenight/bot and /safenight/hook are unused. Use a new stack name only after adapting the admin tool.
+Use the README environment and the [bounded IAM policies](iam/README.md). The deployed package embeds the Python handler in the template. No packaging bucket is needed. The HTTP API uses an explicit integration and route because the deployer can create an API but cannot import an OpenAPI body. Review template.yaml and the cost plan. The deployer needs CloudFormation, scoped IAM role creation and passing, and management permissions for the resources in the template. Confirm /safenight/bot and /safenight/hook are unused. Use a new stack name only after adapting the admin tool.
 
 ```powershell
 $env:AWS_PROFILE='safenight'
@@ -15,7 +15,11 @@ python scripts/preflight.py
 if ($LASTEXITCODE -ne 0) {throw 'Preflight blocked'}
 sam validate --lint --profile safenight --region ap-south-1
 if ($LASTEXITCODE -ne 0) {throw 'Invalid template'}
-sam deploy --profile safenight --region ap-south-1 --stack-name safenight-demo --resolve-s3 --capabilities CAPABILITY_IAM --tags Project=SafeNight Environment=Demo --confirm-changeset
+$env:SAFENIGHT_ACCOUNT | python scripts/render_iam.py
+if ($LASTEXITCODE -ne 0) {throw 'Render failed'}
+python scripts/package_inline.py
+if ($LASTEXITCODE -ne 0) {throw 'Packaging failed'}
+aws cloudformation deploy --profile safenight --region ap-south-1 --template-file inline.local.json --stack-name safenight-demo --capabilities CAPABILITY_IAM --tags Project=SafeNight Environment=Demo
 if ($LASTEXITCODE -ne 0) {throw 'Deployment failed'}
 python scripts/admin.py register
 python scripts/admin.py hook

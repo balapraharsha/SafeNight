@@ -1,0 +1,126 @@
+{
+  "utc": "2026-12-18T09:44:58.540200+00:00",
+  "region": "ap-south-1",
+  "stack": "UPDATE_FAILED",
+  "resources": {
+    "Api": "CREATE_COMPLETE",
+    "ApiApiGatewayDefaultStage": "CREATE_FAILED",
+    "Audio": "CREATE_COMPLETE",
+    "Bot": "CREATE_COMPLETE",
+    "BotHookPermission": "CREATE_COMPLETE",
+    "BotNight": "CREATE_COMPLETE",
+    "BotNightRole": "CREATE_COMPLETE",
+    "BotRole": "CREATE_COMPLETE",
+    "Data": "CREATE_COMPLETE",
+    "Flow": "CREATE_COMPLETE",
+    "FlowRole": "CREATE_COMPLETE",
+    "HookIntegration": "CREATE_COMPLETE",
+    "HookRoute": "CREATE_COMPLETE",
+    "Logs": "CREATE_COMPLETE"
+  },
+  "schedule": [
+    "DISABLED",
+    "Asia/Kolkata"
+  ],
+  "retentionDays": 3,
+  "blockPublicAccess": "AccessDenied",
+  "audio": {
+    "bytes": 29353,
+    "cacheMatches": true
+  },
+  "probe": {
+    "status": "SUCCEEDED",
+    "events": [
+      [
+        "ExecutionStarted",
+        "2026-12-18T15:10:55.798000+05:30"
+      ],
+      [
+        "WaitStateEntered",
+        "2026-12-18T15:10:55.818000+05:30"
+      ],
+      [
+        "WaitStateExited",
+        "2026-12-18T15:11:10.856000+05:30"
+      ],
+      [
+        "TaskStateEntered",
+        "2026-12-18T15:11:10.856000+05:30"
+      ],
+      [
+        "LambdaFunctionScheduled",
+        "2026-12-18T15:11:10.856000+05:30"
+      ],
+      [
+        "LambdaFunctionStarted",
+        "2026-12-18T15:11:10.908000+05:30"
+      ],
+      [
+        "LambdaFunctionSucceeded",
+        "2026-12-18T15:11:13.632000+05:30"
+      ],
+      [
+        "TaskStateExited",
+        "2026-12-18T15:11:13.649000+05:30"
+      ],
+      [
+        "ChoiceStateEntered",
+        "2026-12-18T15:11:13.649000+05:30"
+      ],
+      [
+        "ChoiceStateExited",
+        "2026-12-18T15:11:13.649000+05:30"
+      ],
+      [
+        "WaitStateEntered",
+        "2026-12-18T15:11:13.649000+05:30"
+      ],
+      [
+        "WaitStateExited",
+        "2026-12-18T15:11:28.710000+05:30"
+      ],
+      [
+        "TaskStateEntered",
+        "2026-12-18T15:11:28.710000+05:30"
+      ],
+      [
+        "LambdaFunctionScheduled",
+        "2026-12-18T15:11:28.710000+05:30"
+      ],
+      [
+        "LambdaFunctionStarted",
+        "2026-12-18T15:11:28.804000+05:30"
+      ],
+      [
+        "LambdaFunctionSucceeded",
+        "2026-12-18T15:11:29.169000+05:30"
+      ],
+      [
+        "TaskStateExited",
+        "2026-12-18T15:11:29.179000+05:30"
+      ],
+      [
+        "SucceedStateEntered",
+        "2026-12-18T15:11:29.179000+05:30"
+      ],
+      [
+        "SucceedStateExited",
+        "2026-12-18T15:11:29.179000+05:30"
+      ],
+      [
+        "ExecutionSucceeded",
+        "2026-12-18T15:11:29.218000+05:30"
+      ]
+    ],
+    "uniqueEvents": 2,
+    "revision": 2,
+    "jobs": 0,
+    "requestState": "AWAITING_WORKER_CONFIRMATION"
+  },
+  "replay": {
+    "status": "SUCCEEDED",
+    "sameInput": true,
+    "start": "2026-12-18T15:13:59.891000+05:30",
+    "stop": "2026-12-18T15:14:30.861000+05:30"
+  }
+}

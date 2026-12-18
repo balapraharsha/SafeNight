@@ -1,12 +1,14 @@
 # SafeNight
 **Warmth Without Silent Danger** · Winter Safety and Worker Welfare  
-WeMakeDevs AWS Winter Hacks 2026 · Python 3.12 · AWS SAM · **Local prototype, live demonstration pending**
+WeMakeDevs AWS Winter Hacks 2026 · Python 3.12 · AWS SAM · **AWS integration tested · Telegram demonstration pending**
 
 A night guard can know that an indoor brazier is dangerous and still have no other way to keep warm. SafeNight asks about heating and bedding in Hindi over Telegram. A report of missing blankets goes to a named supervisor. If the supervisor stays silent, the backup gets the request. Only the worker can confirm that help arrived.
 
 The prototype targets night guards and workers in employer-provided housing. It cannot detect gas, diagnose exposure, dispatch responders or verify physical delivery. Telegram access and adoption remain open questions. [Evidence](docs/PROBLEM_VALIDATION.md) · [Demo storyboard](docs/DEMO_SCRIPT.md) · [Build status](BUILD_STATUS.md)
 
-**Deployment blocked** · The dedicated safenight profile was unavailable on 18 December 2026. No real Telegram screenshots, execution history or live receipts have been captured. [Engineering audit](docs/AUDIT.md) · [Submission draft](docs/SUBMISSION.md)
+**Partial deployment** · 13 of 14 resources reached CREATE_COMPLETE. API Gateway stage creation failed on a tagging permission. The Telegram webhook is not active.
+
+**AWS evidence · 18 December 2026** · A live Mumbai Standard execution ran two timed Lambda invocations against a synthetic DynamoDB record. An outdated deadline left the newer request awaiting confirmation and created zero notifications. Polly generated a 29,353-byte Hindi MP3, and S3 returned matching bytes. [Redacted AWS history](docs/AWS_EVIDENCE.json) · [Verification notes](docs/LIVE_TESTS.md). The three-person Telegram demonstration remains unverified. [Engineering audit](docs/AUDIT.md) · [Submission draft](docs/SUBMISSION.md)
 
 ## One staged night
 1. Each administrator-approved participant starts a private chat. The worker uses `/check` or receives a scheduled check. Polly reads each question and Telegram displays the same text.
@@ -45,7 +47,7 @@ python scripts/scan.py
 sam validate --lint --region ap-south-1
 ```
 
-The 24 local tests include a simulated DynamoDB handoff. [Test results](docs/TEST_REPORT.md) · [Benchmarks](docs/BENCHMARKS.md). No live video or screenshots are available.
+The 24 local tests include a simulated DynamoDB handoff. [Test results](docs/TEST_REPORT.md) · [Benchmarks](docs/BENCHMARKS.md). No participant footage or Telegram screenshots are available.
 
 [Deployment and Telegram enrollment](docs/DEPLOYMENT.md) requires a scoped AWS identity, a dedicated test bot and three consenting test users. The demo allowance is $0.25 with scheduling disabled. [Cost assumptions](docs/COST_ANALYSIS.md) · [Security](docs/SECURITY.md)
 

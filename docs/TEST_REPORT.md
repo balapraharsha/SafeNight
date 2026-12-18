@@ -17,5 +17,5 @@ Windows, Python 3.12.13. The original 15 pytest cases passed before changes. Run
 |34–38|Private chat, wrong header, foreign worker, worker role misuse, supervisor confirmation and old buttons are rejected locally.|
 |39–40|Malformed JSON is rejected. Captured emergency stdout is empty. CloudWatch and third-party error paths remain unverified.|
 
-Additional coverage checks default profile exclusion through code review, root/account/region rejection through tests, malformed actions, superseded controls and out-of-order dates. SAM lint checks structure only. No live assertions are included.
+Additional coverage checks default profile exclusion through code review, root/account/region rejection through tests, malformed actions, superseded controls and out-of-order dates. SAM lint checks structure only. These tests are local. See [live AWS checks](LIVE_TESTS.md) for the separate deployment evidence.
 Final run on 18 December 2026 · 24 passed in 5.11 seconds. Ruff E4/E7/E9/F and format checks passed.

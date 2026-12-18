@@ -1,0 +1,145 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AudioList",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::safenight-demo-audio-000000002674-ap-south-1",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "AudioReadWrite",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::safenight-demo-audio-000000002674-ap-south-1/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "Secrets",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameter"
+      ],
+      "Resource": [
+        "arn:aws:ssm:ap-south-1:000000002674:parameter/safenight/bot",
+        "arn:aws:ssm:ap-south-1:000000002674:parameter/safenight/hook"
+      ]
+    },
+    {
+      "Sid": "Speech",
+      "Effect": "Allow",
+      "Action": [
+        "polly:SynthesizeSpeech"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "StartTimers",
+      "Effect": "Allow",
+      "Action": [
+        "states:StartExecution"
+      ],
+      "Resource": "arn:aws:states:ap-south-1:000000002674:stateMachine:safenight-demo-flow"
+    },
+    {
+      "Sid": "EnrollAndReconcile",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:000000002674:table/safenight-demo-Data-*"
+    },
+    {
+      "Sid": "CreateSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:PutParameter"
+      ],
+      "Resource": [
+        "arn:aws:ssm:ap-south-1:000000002674:parameter/safenight/bot",
+        "arn:aws:ssm:ap-south-1:000000002674:parameter/safenight/hook"
+      ],
+      "Condition": {
+        "StringEqualsIfExists": {
+          "ssm:Overwrite": "false"
+        }
+      }
+    },
+    {
+      "Sid": "VerifyVoice",
+      "Effect": "Allow",
+      "Action": [
+        "polly:DescribeVoices"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "InspectExecutions",
+      "Effect": "Allow",
+      "Action": [
+        "states:ListExecutions"
+      ],
+      "Resource": "arn:aws:states:ap-south-1:000000002674:stateMachine:safenight-demo-flow"
+    },
+    {
+      "Sid": "ExecutionEvidence",
+      "Effect": "Allow",
+      "Action": [
+        "states:DescribeExecution",
+        "states:GetExecutionHistory",
+        "states:StopExecution"
+      ],
+      "Resource": "arn:aws:states:ap-south-1:000000002674:execution:safenight-demo-flow:*"
+    },
+    {
+      "Sid": "RemoveAudio",
+      "Effect": "Allow",
+      "Action": [
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::safenight-demo-audio-000000002674-ap-south-1/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "RemoveParameters",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:DeleteParameters"
+      ],
+      "Resource": [
+        "arn:aws:ssm:ap-south-1:000000002674:parameter/safenight/bot",
+        "arn:aws:ssm:ap-south-1:000000002674:parameter/safenight/hook"
+      ]
+    }
+  ]
+}
+

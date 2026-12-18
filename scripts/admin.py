@@ -40,12 +40,18 @@ def main(action):
     stack = cf.describe_stacks(StackName=STACK)["Stacks"][0]
     if {"Key": "Project", "Value": "SafeNight"} not in stack["Tags"]:
         raise SystemExit("Project tag missing")
-    out = {i["OutputKey"]: i["OutputValue"] for i in stack["Outputs"]}
+    out = {i["OutputKey"]: i["OutputValue"] for i in stack.get("Outputs", [])}
     items = cf.list_stack_resources(StackName=stack["StackId"])[
         "StackResourceSummaries"
     ]
     resources = {i["ResourceType"]: i["PhysicalResourceId"] for i in items}
-    t = boto3.resource("dynamodb").Table(out["Table"])
+    if action not in ("cleanup", "disable") and stack["StackStatus"] not in (
+        "CREATE_COMPLETE",
+        "UPDATE_COMPLETE",
+    ):
+        raise SystemExit("Stack deployment incomplete")
+    if action in ("register", "reconcile"):
+        t = boto3.resource("dynamodb").Table(out["Table"])
     if action == "hook":
         if input("Replace webhook on dedicated test bot? Type LINK: ") == "LINK":
             print(
