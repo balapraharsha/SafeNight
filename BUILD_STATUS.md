@@ -1,4 +1,3 @@
 # SafeNight · NOT READY
-Phase 0 interrupted by account switch. Only default exists. Never deploy against an implicit profile.
-Windows 11, Python 3.12.13 in .tools, Git 2.56, AWS CLI 2.36.49. Region, IAM, pricing and Hindi voice support require revalidation with the intended identity. Preliminary demo allowance $0.25 of $2 without credits.
-Phase 1 live acceptance blocked by missing confirmed account, bot configuration and approved recipients. No resources created.
+Phase 0 · Windows 11, Python 3.12.13, Git 2.56, SAM 1.175, AWS CLI 2.36.49. Approved default account reverified in Mumbai on 18 Dec 2026. Polly lists Aditi and Kajal. No existing matching stack or parameters. Deployment permissions unconfirmed.
+Phase 1 · 3 local tests passed. Live acceptance blocked by missing bot SecureString and approved test accounts. No messages or infrastructure created. Initial planning allowance $0.25 of $2 excluding credits. Continue independent local work.
