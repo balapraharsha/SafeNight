@@ -38,7 +38,7 @@ def test_answers(flow, answers, need):
         assert need in s["request"]["needs"]
     else:
         assert "request" not in s
-        assert ("No hazard" in s["check"]["result"]) == (answers == "110")
+        assert (s["check"]["result"] == "normal") == (answers == "110")
     assert not a("check:20261218:2", "clock")
 
 

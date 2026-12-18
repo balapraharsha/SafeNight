@@ -68,9 +68,17 @@ def dispatch(t, s, j, name):
         except client.exceptions.ExecutionAlreadyExists:
             pass
     else:
-        if not read(t, "user#" + j["to"]).get("active"):
+        if j["to"].startswith("unassigned-") or not read(t, "user#" + j["to"]).get(
+            "active"
+        ):
             raise RuntimeError("pending onboarding")
-        bot.send(j["to"], j["text"], j["buttons"], j["voice"])
+        lang, text, buttons = bot.render(s, j)
+        script = bot.CATALOG[lang]["welcome"] if j["text"] == "welcome" else None
+        mode = bot.send(j["to"], text, buttons, j["voice"], lang, script)
+        return {
+            "language": lang,
+            "audioMode": mode if isinstance(mode, str) else "none",
+        }
 
 
 def drain(t, site):
@@ -101,6 +109,8 @@ def drain(t, site):
                 != [check.get("day"), str(len(check.get("answers", [])))]
             )
             if data.startswith("q:")
+            else data.split(":")[-1] != s.get("menus", {}).get(j["to"])
+            if data.startswith("lang:")
             else data.split(":")[-1] != req.get("v")
             for data in controls
         )
@@ -113,7 +123,7 @@ def drain(t, site):
         if not save(t, s):
             raise RuntimeError("conflict")
         try:
-            dispatch(t, s, j, name)
+            delivery = dispatch(t, s, j, name)
             status = "accepted"
         except Exception:
             timer_failed |= "timer" in j
@@ -126,10 +136,13 @@ def drain(t, site):
                 break
             entry.update(status=status, lease=0)
             if status == "accepted":
+                entry.update(delivery or {})
                 entry.pop("buttons", None)
                 entry.pop("text", None)
                 if (
-                    j.get("text", "").startswith("Help requested")
+                    j.get(
+                        "primaryNotice", j.get("text", "").startswith("Help requested")
+                    )
                     and s["request"]["state"] == "REQUESTED"
                     and s["request"]["v"] == name.split(".")[0]
                 ):

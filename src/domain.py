@@ -1,13 +1,8 @@
-import bot
-
-YES = ["हाँ", "नहीं", "पुष्टि नहीं"]
+YES = ["yes", "no", "unknown"]
 QUESTIONS = [
-    ("क्या सोने के कमरे में अंगीठी या ईंधन से चलने वाला हीटर है?", YES),
-    (
-        "गर्मी के लिए क्या उपलब्ध है?",
-        ["उपयुक्त बिजली हीटर", "गर्म बिस्तर", "पर्याप्त विकल्प नहीं", "पुष्टि नहीं"],
-    ),
-    ("क्या सभी के पास पर्याप्त कंबल हैं?", YES),
+    ("q0", YES),
+    ("q1", ["electric", "bedding", "none", "unknown"]),
+    ("q2", YES),
 ]
 CLOSED = "RESOLUTION_CONFIRMED"
 WAIT = "AWAITING_WORKER_CONFIRMATION"
@@ -23,7 +18,16 @@ def transition(s, actor, cmd, key, day, now):
         s.setdefault("audit", []).append([now, actor, state, key])
 
     def send(to, text, buttons=(), voice=False):
-        jobs.append({"to": to, "text": text, "buttons": list(buttons), "voice": voice})
+        jobs.append(
+            {
+                "to": to,
+                "text": text,
+                "buttons": list(buttons),
+                "voice": voice,
+                "catalog": True,
+                "primaryNotice": text.split(" • ")[0] == "Help requested",
+            }
+        )
 
     def timer(kind, ref):
         jobs.append({"timer": kind, "ref": str(ref)})
@@ -35,7 +39,7 @@ def transition(s, actor, cmd, key, day, now):
     def controls():
         return [
             (label, f"{act}:{r['v']}")
-            for act, label in [("ack", "Accept"), ("give", "Assistance provided")]
+            for act, label in [("ack", "accept"), ("give", "provided")]
             if act != "ack" or r["state"] != "ACKNOWLEDGED"
         ]
 
@@ -62,7 +66,7 @@ def transition(s, actor, cmd, key, day, now):
             change("REOPENED")
         notify("Help requested")
         timer("response", key)
-        send(w, "मदद का अनुरोध दर्ज हुआ। /status")
+        send(w, "registered")
 
     def ask():
         i = len(c["answers"])
@@ -83,7 +87,7 @@ def transition(s, actor, cmd, key, day, now):
             if step == "1":
                 ask()
             else:
-                send(p, s["pk"] + " • Worker status unverified. No emergency inferred.")
+                send(p, s["pk"] + " • unverified")
         elif (
             kind in ("response", "follow", "confirm")
             and r
@@ -94,11 +98,11 @@ def transition(s, actor, cmd, key, day, now):
                 if step == "1":
                     send(
                         w,
-                        "क्या सहायता मिली?",
-                        [("हाँ", "yes:" + ref), ("अभी नहीं", "no:" + ref)],
+                        "received",
+                        [("yes", "yes:" + ref), ("still", "no:" + ref)],
                     )
                 else:
-                    send(b, s["pk"] + " • Receipt unconfirmed. Follow up directly.")
+                    send(b, s["pk"] + " • missing")
             elif kind == "response" and step == "1":
                 mark("RETRY_PENDING")
                 notify("Reminder")
@@ -109,36 +113,48 @@ def transition(s, actor, cmd, key, day, now):
         return jobs
     if actor not in s["roles"]:
         return []
-    if cmd in ("/start", "/help"):
+    if cmd in ("/start", "/language"):
+        s.setdefault("menus", {})[actor] = key
+        send(
+            actor,
+            "choose",
+            [("english", "lang:en:" + key), ("hindi", "lang:hi:" + key)],
+        )
+    elif cmd.startswith("lang:") or cmd == "/help":
+        if cmd != "/help":
+            menu = s.get("menus", {}).get(actor)
+            codes = {"lang:en:" + str(menu): "en-IN", "lang:hi:" + str(menu): "hi-IN"}
+            if menu is None or cmd not in codes:
+                return []
+            s.setdefault("languages", {})[actor] = codes[cmd]
+            del s["menus"][actor]
+        buttons = [("language", "/language")]
         if actor == w:
             send(
                 w,
-                bot.WELCOME + " /check /request /status /emergency",
-                [("जाँच", "/check"), ("मदद", "/request")],
+                "welcome",
+                [("check", "/check"), ("help", "/request"), *buttons],
                 True,
             )
         else:
-            send(actor, "Supervisor registered. Use /pending")
+            send(actor, "supervisor", buttons, True)
     elif cmd == "/emergency":
         mark("EMERGENCY")
-        send(p, s["pk"] + " • Emergency guidance requested. Follow up immediately.")
+        send(p, s["pk"] + " • alert")
     elif cmd in ("/status", "/pending"):
         if r and actor in (w, r["owner"]):
             buttons = (
                 controls() if actor != w and r["state"] not in (WAIT, CLOSED) else []
             )
             if actor == w and r["state"] == WAIT:
-                buttons = [("हाँ", "yes:" + r["v"]), ("अभी नहीं", "no:" + r["v"])]
+                buttons = [("yes", "yes:" + r["v"]), ("still", "no:" + r["v"])]
             send(
                 actor,
-                ("स्थिति • " if actor == w else "")
-                + r["state"]
-                + " • "
-                + ", ".join(r["needs"]),
+                r["state"] + " • " + ", ".join(r["needs"]),
                 buttons,
             )
         else:
-            send(actor, "कोई अनुरोध नहीं • No assignment")
+            send(actor, "empty")
     elif actor == w and cmd == "/check":
         if c.get("day", "") > day:
             return []
@@ -148,7 +164,7 @@ def transition(s, actor, cmd, key, day, now):
         ask()
     elif actor == w and cmd == "/request":
         if r and r["state"] != CLOSED:
-            send(w, "अनुरोध खुला है। /status")
+            send(w, "open")
         else:
             request(["warmth"])
     elif actor == w and cmd.startswith("q:") and c:
@@ -161,7 +177,7 @@ def transition(s, actor, cmd, key, day, now):
         c["answers"].append(j)
         mark(cmd)
         if i == 0 and j == 0:
-            send(w, "कमरे में अंगीठी न जलाएँ। सुरक्षित गर्मी का विकल्प माँगें।")
+            send(w, "prevent")
         needs = [
             n
             for n, a, h in zip(
@@ -175,16 +191,10 @@ def transition(s, actor, cmd, key, day, now):
         if i == 2:
             unknown = any(a == x for a, x in zip(c["answers"], [2, 3, 2]))
             c["result"] = (
-                "मदद का अनुरोध दर्ज हुआ।"
-                if needs
-                else (
-                    "पुष्टि अधूरी है।"
-                    if unknown
-                    else "कोई खतरा या कमी दर्ज नहीं हुई। No hazard or unmet heating need reported."
-                )
+                "reported" if needs else ("incomplete" if unknown else "normal")
             )
             if unknown:
-                send(p, s["pk"] + " • Some answers unverified.")
+                send(p, s["pk"] + " • partial")
         ask()
     elif (
         r
@@ -198,7 +208,7 @@ def transition(s, actor, cmd, key, day, now):
                 return []
             if action == "yes":
                 change(CLOSED)
-                send(w, "सहायता मिलने की पुष्टि हुई।")
+                send(w, "confirmed")
             if action == "no":
                 change("REOPENED")
                 notify("Still needed")
@@ -213,8 +223,8 @@ def transition(s, actor, cmd, key, day, now):
                 change(WAIT)
                 send(
                     w,
-                    "क्या सहायता मिली?",
-                    [("हाँ", "yes:" + key), ("अभी नहीं", "no:" + key)],
+                    "received",
+                    [("yes", "yes:" + key), ("still", "no:" + key)],
                 )
                 timer("confirm", key)
     return jobs

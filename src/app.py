@@ -56,7 +56,19 @@ def handler(event, context):
         user = t.get_item(Key={"pk": "user#" + uid}, ConsistentRead=True).get("Item")
         if user and (user.get("active") or cmd == "/start"):
             if cmd == "/emergency":
-                bot.send(uid, bot.EMERGENCY)
+                try:
+                    site = t.get_item(Key={"pk": user["site"]}, ConsistentRead=True)[
+                        "Item"
+                    ]
+                    lang = bot.locale(site, uid)
+                    guidance = bot.CATALOG[lang]["emergency"]
+                except Exception:
+                    lang = "hi-IN"
+                    guidance = bot.EMERGENCY + "\n" + bot.CATALOG["en-IN"]["emergency"]
+                if lang == "hi-IN":
+                    bot.send(uid, guidance)
+                else:
+                    bot.send(uid, guidance, lang=lang)
             if not user.get("active"):
                 t.update_item(
                     Key={"pk": "user#" + uid},

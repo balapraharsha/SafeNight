@@ -15,6 +15,17 @@ parts = ["import sys\nbot = sys.modules[__name__]"]
 for name in ("bot", "domain", "store", "app"):
     tree = ast.parse((root / "src" / (name + ".py")).read_text("utf8"))
     for node in tree.body:
+        if (
+            isinstance(node, ast.Assign)
+            and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id == "CATALOG"
+        ):
+            catalogs = {
+                lang: json.loads((root / "src" / (lang + ".json")).read_text("utf8"))
+                for lang in ("en-IN", "hi-IN")
+            }
+            parts.append("CATALOG=" + repr(catalogs))
+            continue
         if isinstance(node, ast.ImportFrom) and node.module in ("domain", "store"):
             continue
         if isinstance(node, ast.Import) and node.names[0].name == "bot":
