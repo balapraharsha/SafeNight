@@ -68,10 +68,11 @@ def dispatch(t, s, j, name):
         except client.exceptions.ExecutionAlreadyExists:
             pass
     else:
-        if j["to"].startswith("unassigned-") or not read(t, "user#" + j["to"]).get(
-            "active"
-        ):
-            raise RuntimeError("pending onboarding")
+        if j["to"].startswith("unassigned-") or j["to"] not in s["roles"]:
+            raise RuntimeError("No assigned recipient")
+        recipient = read(t, "user#" + j["to"])
+        if not recipient.get("active") or recipient.get("site") != s["pk"]:
+            raise RuntimeError("Inactive or reassigned recipient")
         lang, text, buttons = bot.render(s, j)
         script = bot.CATALOG[lang]["welcome"] if j["text"] == "welcome" else None
         mode = bot.send(j["to"], text, buttons, j["voice"], lang, script)
@@ -114,6 +115,16 @@ def drain(t, site):
             else data.split(":")[-1] != req.get("v")
             for data in controls
         )
+        if "pendingReceipt" in j:
+            stale |= (
+                req.get("v") != j["pendingReceipt"]
+                or req.get("state") != "AWAITING_WORKER_CONFIRMATION"
+            )
+        if "incompleteDay" in j:
+            stale |= (
+                check.get("day") != j["incompleteDay"]
+                or len(check.get("answers", [])) >= 3
+            )
         if stale:
             j.update(status="superseded", lease=0)
             if not save(t, s):

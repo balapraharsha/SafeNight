@@ -17,14 +17,14 @@ def transition(s, actor, cmd, key, day, now):
     def mark(state):
         s.setdefault("audit", []).append([now, actor, state, key])
 
-    def send(to, text, buttons=(), voice=False):
+    def send(to, text, buttons=(), voice=False, **guard):
         jobs.append(
             {
                 "to": to,
                 "text": text,
                 "buttons": list(buttons),
                 "voice": voice,
-                "catalog": True,
+                **guard,
                 "primaryNotice": text.split(" • ")[0] == "Help requested",
             }
         )
@@ -87,7 +87,7 @@ def transition(s, actor, cmd, key, day, now):
             if step == "1":
                 ask()
             else:
-                send(p, s["pk"] + " • unverified")
+                send(p, s["pk"] + " • unverified", incompleteDay=ref)
         elif (
             kind in ("response", "follow", "confirm")
             and r
@@ -102,7 +102,7 @@ def transition(s, actor, cmd, key, day, now):
                         [("yes", "yes:" + ref), ("still", "no:" + ref)],
                     )
                 else:
-                    send(b, s["pk"] + " • missing")
+                    send(b, s["pk"] + " • missing", pendingReceipt=ref)
             elif kind == "response" and step == "1":
                 mark("RETRY_PENDING")
                 notify("Reminder")

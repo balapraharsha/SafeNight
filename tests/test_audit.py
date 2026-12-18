@@ -174,3 +174,89 @@ def test_rejected_telegram_result():
     ):
         with pytest.raises(RuntimeError, match="rejected"):
             bot.api("sendMessage", {})
+
+
+def test_failed_unconfirmed_notice_does_not_survive_confirmation(site):
+    store.process(None, site["pk"], "1", "/request", "10")
+    store.process(None, site["pk"], "2", "give:10", "11")
+    bot.send.side_effect = TimeoutError
+    store.process(None, site["pk"], "clock", "confirm:11:2", "12")
+    assert site["ledger"]["12.0"]["status"] == "failed"
+    bot.send.reset_mock(side_effect=True)
+    store.process(None, site["pk"], "1", "yes:11", "13")
+    assert site["request"]["state"] == CLOSED
+    assert [call.args[0] for call in bot.send.call_args_list] == ["1"]
+    assert site["ledger"]["12.0"]["status"] == "superseded"
+
+
+def test_unverified_notice_expires_after_completion(site):
+    for key, cmd in enumerate(["/check", "q:20261218:0:1", "q:20261218:1:1"]):
+        store.process(None, site["pk"], "1", cmd, str(key), "20261218")
+    bot.send.side_effect = TimeoutError
+    store.process(None, site["pk"], "clock", "check:20261218:2", "3")
+    bot.send.reset_mock(side_effect=True)
+    store.process(None, site["pk"], "1", "q:20261218:2:0", "4", "20261218")
+    assert [call.args[0] for call in bot.send.call_args_list] == ["1"]
+
+
+def test_reassigned_recipient_cannot_receive_old_site_data(site):
+    read = store.read
+
+    def moved(t, pk):
+        return (
+            {"active": True, "site": "site#different"}
+            if pk == "user#2"
+            else read(t, pk)
+        )
+
+    with patch("store.read", moved):
+        store.process(None, site["pk"], "1", "/request", "6")
+    assert [call.args[0] for call in bot.send.call_args_list] == ["1"]
+    assert site["request"]["state"] == "REQUESTED"
+
+
+def test_ignored_telegram_media_is_acknowledged():
+    event = {
+        "headers": {"x-telegram-bot-api-secret-token": "ok"},
+        "body": json.dumps(
+            {
+                "update_id": 42,
+                "message": {
+                    "from": {"id": 1},
+                    "chat": {"type": "private", "id": 1},
+                    "photo": [],
+                },
+            }
+        ),
+    }
+    with patch("bot.secret", return_value="ok"), patch("app.table") as table:
+        assert app.handler(event, None)["statusCode"] == 200
+        table.assert_not_called()
+
+
+def test_emergency_delivery_failure_still_records_alert():
+    t = Mock()
+    t.get_item.return_value = {
+        "Item": {"active": True, "site": "site#a", "roles": ["1", "2", "3"]}
+    }
+    event = {
+        "headers": {"x-telegram-bot-api-secret-token": "ok"},
+        "body": json.dumps(
+            {
+                "update_id": 9,
+                "message": {
+                    "from": {"id": 1},
+                    "chat": {"type": "private", "id": 1},
+                    "text": "/emergency",
+                },
+            }
+        ),
+    }
+    with (
+        patch("bot.secret", return_value="ok"),
+        patch("app.table", return_value=t),
+        patch("bot.send", side_effect=TimeoutError),
+        patch("app.process") as process,
+    ):
+        assert app.handler(event, None)["statusCode"] == 503
+        process.assert_called_once_with(t, "site#a", "1", "/emergency", "9")

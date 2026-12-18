@@ -87,7 +87,7 @@ def test_language_persists_on_open_request():
             "check": {"day": "20261218", "answers": [0]},
         }
     )
-    t.put_item(Item={"pk": "user#1", "active": True})
+    t.put_item(Item={"pk": "user#1", "active": True, "site": "site#a"})
     with patch("bot.send") as send:
         for key, cmd in [
             ("1", "/language"),

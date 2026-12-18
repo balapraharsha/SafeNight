@@ -31,7 +31,7 @@ def test_demo(monkeypatch):
     roles = ["1", "2", "3"]
     site = "site#a"
     for u in roles:
-        t.put_item(Item={"pk": "user#" + u, "active": True})
+        t.put_item(Item={"pk": "user#" + u, "active": True, "site": site})
     t.put_item(
         Item={
             "pk": site,

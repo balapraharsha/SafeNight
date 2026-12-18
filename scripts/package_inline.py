@@ -32,6 +32,11 @@ for name in ("bot", "domain", "store", "app"):
             continue
         parts.append(ast.unparse(node))
 code = "\n".join(parts)
+# Keep CloudFormation's processed representation ASCII-safe as well as JSON.
+escaped = code.encode("ascii", "backslashreplace").decode("ascii")
+if ast.dump(ast.parse(escaped)) != ast.dump(ast.parse(code)):
+    raise ValueError("Unicode escape conversion changed handler semantics")
+code = escaped
 compile(code, "index.py", "exec")
 props.update(Handler="index.handler", InlineCode=code)
 payload = json.dumps(template, ensure_ascii=True).encode()
