@@ -1,20 +1,23 @@
 # SafeNight · Final readiness report
 
+**Team Axiom** · Bala Praharsha Mannepalli · Rakesh sankar Pydi · Yasasswini Idimukkala
+
 **NOT READY for submission** · 19 December 2026 · AWS Mumbai · Feature freeze in effect
 
-SafeNight has a deployed worker interaction and a locally tested cross-language resolution flow. **The existing assistance request is still open.** It reached ESCALATED without an enrolled supervisor. No primary or backup received that request. No worker has confirmed a real supervisor handoff through the live service.
+**Worker-confirmed closure passed on a staged case after manual transfer.** The English-speaking backup reported assistance and the worker confirmed in Hindi. ACT-006 did not record acknowledgement. BLK-004 through BLK-006 verified primary receipt, reminder and automatic escalation on a fresh blanket request. The case remains open.
 
-The application is suitable for a private engineering walkthrough. Public submission is blocked by the missing public repository, final video and release review. Both supervisors are now active, but their assignment queues are empty. There is no evidence of real-world harm reduction.
+The application is suitable for a private engineering walkthrough. Public submission is blocked by the missing public repository, final video and release review. Both supervisors are now active, and the worker confirmed the manually transferred case. There is no evidence of real-world harm reduction.
 
 ## Verified results
 
 | Area | Evidence and limits |
 |---|---|
 | Deployment | [Health snapshot](HEALTH.json) on 18 December at 10:42 UTC. Stack UPDATE_COMPLETE. All 14 resources complete. No new services. Scheduler DISABLED in Asia/Kolkata. |
-| Live worker | [Original worker screen](images/worker-check.png), [bilingual evidence](BILINGUAL_EVIDENCE.json) and [test notes](LIVE_TESTS.md). One worker began in Hindi and finished the same check after selecting English. Two distinct fresh live questionnaires were not completed. |
+| Live worker | [Original worker screen](images/worker-check.png), [bilingual evidence](BILINGUAL_EVIDENCE.json) and [test notes](LIVE_TESTS.md). One worker began in Hindi and finished the same check after selecting English. A second questionnaire was completed fully in Hindi. A fresh English-only live run remains pending. |
 | Speech | Telegram accepted the English welcome through the webhook and the Hindi sample through a direct approved worker test. Cached MP3 and Telegram file sizes matched. On 19 December the primary reused a Telegram file ID and the backup received an upload. English playback was participant-reported. |
-| Supervisor setup | [ENR-002 through ACT-003](MANUAL_ACCEPTANCE.md) verified linkage, activation and empty queues. At 21:35 IST the worker still had English selected. ACT-004 remains pending. |
-| Timers | Four successful Standard executions. Two concern the worker-only site and two exercised the same synthetic stale input. Replay held the synthetic item at revision 2 with zero jobs. [History](AWS_EVIDENCE.json). |
+| Supervisor setup | [ENR-002 through ACT-003](MANUAL_ACCEPTANCE.md) verified linkage, activation and empty queues. ACT-004 initially failed verification. At 21:52 IST on 19 December, ACT-004-R1 verified Hindi persistence, Telegram file reuse and participant-reported playback. |
+| Timers | Seven executions observed by 19 December. The first four succeeded. Two concern the worker-only site and two exercised the same synthetic stale input. Replay held the synthetic item at revision 2 with zero jobs. [History](AWS_EVIDENCE.json). |
+| [Live escalation](STAGED_RUN.md) | Automatic backup assignment took 35.523 seconds. Stale primary action left ownership unchanged. At 22:11 IST the backup still owned the open blanket request. |
 | Local tests | [37 passed](TEST_REPORT.md), including five failures reproduced before correction. Configured Ruff checks and formatting passed. No percentage coverage claim. |
 | Benchmark | 1,000 sequential local cases completed. Post-fix median 100.9 µs and p95 157.1 µs. [Method](BENCHMARKS.md) excludes network calls and waits. One live synthetic timer took 33.420 seconds. |
 | Cost | $0.25 demo planning estimate against a $2 ceiling. A project-filtered billing request was denied. Actual charges and remaining credits are unknown. [Cost model](COST_ANALYSIS.md) and [capacity projections](SCALING.md). |
@@ -37,7 +40,7 @@ Conditional writes and version checks protect logical transitions. An external s
 ## Submission order
 
 1. **Confirm the entry requirements now.** The [event page](https://www.wemakedevs.org/aws/winter) lists the close as midnight IST on Sunday 20 December 2026. Check the portal countdown, registration, check-in, student verification and any additional interview eligibility criteria. No selection prediction is warranted.
-2. **Arrange the demonstration.** Use the [manual protocol](MANUAL_ACCEPTANCE.md) with explicit consent. The existing site's placeholder owner requires a reviewed migration. Never reset or close it administratively for a video. If participants cannot be arranged, use the [one-worker fallback](DEMO_SCRIPT.md) and label simulated steps. That option leaves the full integration goal open.
+2. **Arrange the demonstration.** Use the [manual protocol](MANUAL_ACCEPTANCE.md) with explicit consent. OPS-001 transferred the open case manually. ACT-008 verified closure. Complete the fresh blanket case and retest acknowledgement. Never reset or close it administratively for a video. If participants cannot be arranged, use the [one-worker fallback](DEMO_SCRIPT.md) and label simulated steps. That option leaves the full integration goal open.
 3. **Record and review.** Show AWS and real participant evidence in a YouTube video under three minutes, public or unlisted. Test signed-out access. The [official rules](https://www.wemakedevs.org/aws/winter/rules) require a public repository and short writeup as well. The review ZIP does not contain commit history and cannot replace the repository.
 4. **Authorize publication separately.** Approve repository identity, licensing, evidence and links. Use the [submission copy](SUBMISSION.md), [judge profile](PROJECT_PROFILE.md) and [final checklist](SUBMISSION_CHECKLIST.md). The [review](AUDIT.md) and [34 interview answers](ENGINEERING_INTERVIEW.md) are preparation aids.
 5. **Keep cost controls in place.** Leave scheduling disabled. After judging, review unresolved records and retention with the owner. If retirement is approved, follow [guarded cleanup](DEPLOYMENT.md) with `python scripts/admin.py cleanup`. It disables scheduling and prompts before destructive steps. Independently verify remaining parameters, logs, IAM policies and charges. Cleanup has not been executed.

@@ -1,6 +1,6 @@
 # SafeNight — Warmth Without Silent Danger
 
-Winter Safety and Worker Welfare · Bala Praharsha Mannepalli
+**Team Axiom** · Bala Praharsha Mannepalli · Rakesh sankar Pydi · Yasasswini Idimukkala
 
 ## Elevator pitch • 50 words
 SafeNight helps night guards request safer warmth using bilingual Telegram audio and buttons. When a worker reports missing blankets, a supervisor receives the request. Silence triggers a reminder and backup escalation. Only the worker can confirm delivery. The prototype uses AWS to keep unresolved needs visible after a missed response.
@@ -10,7 +10,7 @@ A warning about indoor charcoal offers little comfort to someone who lacks blank
 
 A private Telegram check asks about indoor fuel, alternative warmth and bedding. Workers choose English or Hindi independently of their assigned supervisors. An administrator assigns a primary supervisor and a backup. If the primary stays silent, a timed reminder precedes escalation. A supervisor can report delivery, but only the worker can confirm receipt. Rejection reopens the request. Silence leaves it unresolved.
 
-AWS Lambda processes authenticated updates. DynamoDB records decisions and notification attempts. Step Functions manages deadlines while Polly and S3 supply reusable audio. Local simulations exercise repeated answers, late responses and competing updates. Live timers passed. One worker received Hindi Telegram audio. The prototype cannot detect carbon monoxide or summon responders. Worker adoption and effectiveness remain open questions.
+AWS Lambda processes authenticated updates. DynamoDB records decisions and notification attempts. Step Functions manages deadlines while Polly and S3 supply reusable audio. In a staged Telegram test, a Hindi blanket request reached an English-speaking backup in 35.52 seconds. A separate case verified worker confirmation. The blanket request remains open. SafeNight cannot detect carbon monoxide or summon responders.
 
 ## Problem and intended impact
 
@@ -30,7 +30,7 @@ Scheduler supplies one disabled local-time trigger. Polly Standard voices fixed 
 
 ## Verification and credits
 
-One worker received a Hindi check, selected English and completed the questionnaire. The case escalated without an assigned recipient. Both supervisors later joined and verified empty queues. End-to-end supervisor receipt and worker confirmation are demonstrated in local tests only. The service cannot dispatch responders. OpenAI Codex assisted with coding, infrastructure, deployment, validation and writing. [Contributions and tools](CONTRIBUTIONS.md)
+One worker received a Hindi check, selected English and completed the questionnaire. The case escalated without an assigned recipient. Both supervisors later joined and verified empty queues. The worker confirmed a manually transferred case in Hindi after the English-speaking backup reported assistance. A fresh blanket request subsequently escalated automatically to the enrolled backup after one reminder. The service cannot dispatch responders. OpenAI Codex assisted with coding, infrastructure, deployment, validation and writing. [Contributions and tools](CONTRIBUTIONS.md)
 
 ## Recording checklist
 - [ ] Confirm consent, hide names, chat IDs, account identifiers, webhook details and console notifications.

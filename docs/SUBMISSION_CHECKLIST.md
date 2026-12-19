@@ -13,16 +13,18 @@ The [Winter Hacks overview](https://www.wemakedevs.org/aws/winter) gives a 17 De
 
 The [official rules](https://www.wemakedevs.org/aws/winter/rules) require a public repository, an AWS demonstration in a public or unlisted YouTube video shorter than three minutes, and a short writeup. Include tool and dependency credits. Judges rely on the submitted materials. The organizer does not require our three-account acceptance test. It is necessary to claim the full workflow was proven live.
 
-- [ ] Verify age, current student enrollment in India, individual registration, event check-in, AWS Builder Center verification, eligibility and build dates. The interview section has additional conditions, including graduation cohorts and verification timing. Confirm those separately with the organizer. No personal eligibility assessment was performed.
+- [ ] Verify age, current student enrollment in India, team registration and individual eligibility, event check-in, AWS Builder Center verification, eligibility and build dates. The interview section has additional conditions, including graduation cohorts and verification timing. Confirm those separately with the organizer. No personal eligibility assessment was performed.
 - [ ] Preserve genuine commit history. Review the author address before public release. The existing GitHub repository is private. The history-free review archive is not a substitute for the public repository.
 
 ## Required before claiming full verification
 - [x] Verify both supervisor roles, English selection and empty queues on the existing site.
-- [ ] Verify the worker’s Hindi switch and playback. Obtain separate approval before transferring the old request.
-- [ ] Follow the [acceptance protocol](MANUAL_ACCEPTANCE.md). Preserve original timestamps and redact identifiers. Prove actual request receipt, reminder, backup transfer and worker decision.
+- [x] Verify the worker’s Hindi switch and playback (ACT-004-R1).
+- [x] Obtain approval and transfer the old request manually (OPS-001).
+- [x] Verify the primary request, reminder, automatic transfer and stale primary action. See [staged run](STAGED_RUN.md).
+- [ ] Complete the [acceptance protocol](MANUAL_ACCEPTANCE.md) for backup acknowledgement, worker rejection and closure on the blanket case.
 - [ ] Confirm playback and comprehension in both languages and obtain independent emergency-script review.
 - [ ] Have an authorized administrator inspect deployed bucket controls, effective IAM, drift and attributable charges. Record the outcome even if billing attribution is unavailable.
-- [ ] Confirm retention and ownership of the existing open test request. Do not discard it to make the demo easier.
+- [x] Verify worker closure on the manually transferred earlier case. Preserve the fresh blanket request and its history.
 
 ## Before sending anything externally
 - [ ] Review the current event rules, eligibility, AI disclosure, allowed services, dates, video limit, accessibility, repository visibility and required links against the actual portal.

@@ -25,7 +25,7 @@ python scripts/admin.py register
 python scripts/admin.py hook
 ```
 
-For the existing deployed bot, skip provisioning, secret creation and webhook setup. The current worker-only test record has unassigned supervisor slots and no scheduled months. Do not use it for actual assistance. Registration is conditional and cannot overwrite an existing identity. Use a separate approved trio or migrate the test record through a reviewed transaction before staging the handoff.
+For the existing deployed bot, skip provisioning, secret creation and webhook setup. The three test accounts are active. Keep recurring scheduling disabled. Registration cannot overwrite an existing identity. Preserve the current site and all outstanding cases.
 
 Enter the dedicated token privately at the hidden prompt. The script creates both Standard SecureStrings without overwriting. Register distinct approved numeric IDs in worker, primary, backup order. Keep the synthetic site key. All three must initiate /start before the scenario. Verify text and MP3 playback first. Review failed ledger entries before using `python scripts/admin.py reconcile`. Use a fresh Lambda environment after secret rotation.
 

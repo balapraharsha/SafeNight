@@ -21,7 +21,7 @@ Additional coverage checks default profile exclusion through code review, root/a
 Pre-upgrade run on 18 December 2026 · 24 passed in 5.11 seconds. Ruff E4/E7/E9/F and format checks passed.
 
 ## Bilingual regression run
-32 tests passed on 18 December 2026. Eight new pytest cases cover two onboarding and normal questionnaire paths, invalid and stale selections, recipient-specific escalation, worker rejection and final confirmation, a persisted mid-check switch over an escalated request, both emergency paths, file-ID reuse and catalog parity. The original normal-result assertion now checks the language-independent result key. The two-language tests use local simulations including Moto. The three-role flow has no live verification.
+32 tests passed on 18 December 2026. Eight new pytest cases cover two onboarding and normal questionnaire paths, invalid and stale selections, recipient-specific escalation, worker rejection and final confirmation, a persisted mid-check switch over an escalated request, both emergency paths, file-ID reuse and catalog parity. The original normal-result assertion now checks the language-independent result key. The two-language tests use local simulations including Moto. At that point the three-role flow had only local coverage. See the 19 December update below.
 
 The packaged handler was also imported locally and exercised for language selection and the English first question. CloudFormation updated the existing stack. See [worker evidence](BILINGUAL_EVIDENCE.json) for the separate live scope.
 
@@ -38,4 +38,6 @@ All five additional regression tests failed against the previous implementation.
 
 The packaging check also compares syntax trees before and after escaping Unicode. A processed-template mismatch was observed and corrected. The final embedded code matched the CloudFormation response. This does not establish post-fix audio playback.
 
-Remaining gaps include integrated delivery to two real supervisors, real IAM binding inspection, production-level contention, replay after a crash between Telegram acceptance and recording it, timer exhaustion, long-term item growth, cold starts under load, clinical review and actual teardown. No line coverage percentage was measured.
+The 19 December rerun passed all 37 tests in 15.48 seconds. Ruff checks passed and all 18 files were formatted. [Live evidence](STAGED_RUN.md) separately covers both supervisor deliveries.
+
+Remaining gaps include acknowledgement and closure on the blanket case, real IAM binding inspection, production-level contention, replay after a crash between Telegram acceptance and recording it, timer exhaustion, long-term item growth, cold starts under load, clinical review and actual teardown. No line coverage percentage was measured.

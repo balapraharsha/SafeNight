@@ -1,7 +1,7 @@
-# SafeNight · Submission decision
+# SafeNight · Team Axiom
 
-**NOT READY · 19 December 2026** · Feature development frozen. Read the [final readiness report](docs/FINAL_READINESS_REPORT.md) first.
+**Private submission candidate · 19 December 2026**
 
-AWS Mumbai has 14 completed resources with scheduling disabled. The corrected handler is deployed. All 37 tests passed. The existing three-answer worker check remained escalated with no supervisor recipient. Both supervisors have since joined and verified empty queues. The live handoff, public release approval and finished YouTube video are pending. GitHub remains private. The author must review Git metadata, image consent and licensing before publication.
+37 local tests passed. The [staged run](docs/STAGED_RUN.md) verified three-person escalation. A separate case verified worker-confirmed closure. The blanket request remains open with the backup. The earlier acknowledgement test failed.
 
-[Health evidence](docs/HEALTH.json) · [Acceptance steps](docs/MANUAL_ACCEPTANCE.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+The [release checklist](docs/SUBMISSION_CHECKLIST.md) still requires recording, privacy review, eligibility checks and explicit publication approval. Scheduling remains disabled. See the [readiness report](docs/FINAL_READINESS_REPORT.md).

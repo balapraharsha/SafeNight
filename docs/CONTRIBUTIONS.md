@@ -1,6 +1,8 @@
 # Contributions and dependencies
 
-Bala Praharsha Mannepalli directed problem selection, product constraints, cloud choices, escalation rules, budget and evaluation criteria. He configured the non-root profile and bot, participated in Telegram testing and supplied the original screen captures. No second author, pilot organization, field trial or employer partnership has been asserted.
+**Team Axiom** · Bala Praharsha Mannepalli · Rakesh sankar Pydi · Yasasswini Idimukkala
+
+Bala Praharsha Mannepalli directed problem selection, product constraints, cloud choices, escalation rules, budget and evaluation criteria. He configured the non-root profile and bot, participated in Telegram testing and supplied the original screen captures. The roster records team membership. Individual engineering roles for other members have not been documented.
 
 OpenAI Codex generated and edited the application, IAM templates, tests, deployment helpers and documentation, performed authorized AWS operations and reviewed results. See [AI disclosure](AI_DISCLOSURE.md). Confirm accuracy with the author before submitting.
 

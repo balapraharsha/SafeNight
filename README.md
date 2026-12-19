@@ -1,41 +1,72 @@
-# SafeNight
-**Warmth Without Silent Danger**
+<div align="center">
 
-English and हिन्दी · Telegram voice and buttons · AWS serverless in Mumbai · Winter Hacks 2026
+# 🌙 SafeNight
 
-A night guard may know that burning charcoal indoors is dangerous and still have no blanket. SafeNight gives workers a private way to report that shortage in Hindi or English. A supervisor can accept responsibility and report delivery. **Only the worker can confirm that help arrived.**
+### Warmth Without Silent Danger
 
-[Read the final audit](docs/FINAL_READINESS_REPORT.md) · [Inspect AWS evidence](docs/HEALTH.json) · [Review the demo plan](docs/DEMO_SCRIPT.md)
+**A night guard asks for blankets in Hindi. A supervisor responds in English. Only the worker can close the request.**
 
-## Verification · 19 December 2026
+[![AWS](https://img.shields.io/badge/AWS-Mumbai-FF9900?style=for-the-badge)](docs/ARCHITECTURE.md)
+[![Telegram](https://img.shields.io/badge/Telegram-Voice_%26_Buttons-168ACB?style=for-the-badge&logo=telegram&logoColor=white)](docs/LIVE_TESTS.md)
+[![Tests](https://img.shields.io/badge/Local_tests-37_passed-167751?style=for-the-badge)](docs/TEST_REPORT.md)
 
-**All three accounts are active.** Both supervisors selected English and received “No assigned request.” The earlier case still belongs to a placeholder. A live handoff remains pending.
+Built for **AWS Winter Hacks 2026** · Team Axiom · English and हिन्दी
 
-| Evidence | Result |
+[Live test results](#live-test-results) · [Architecture](#architecture) · [Run locally](#run-locally) · [Project profile](docs/PROJECT_PROFILE.md)
+
+</div>
+
+---
+
+## The problem
+
+A night guard can understand the danger of burning charcoal indoors and still have nowhere warm to sleep. A reminder tells the guard what to avoid. Who sees the shortage, who takes responsibility if the first supervisor misses the message, and how does the guard say that help never arrived?
+
+[Winter safety evidence and comparison with ordinary alerts](docs/PROBLEM_VALIDATION.md)
+
+## What SafeNight does
+
+<table>
+<tr>
+<td width="38%" align="center">
+<img src="docs/images/worker-check.png" width="310" alt="Earlier Hindi Telegram check showing the indoor heating question, audio, guidance and a recorded request">
+<br><sub>Original Hindi worker session · indoor fuel scenario</sub>
+</td>
+<td valign="top">
+
+### 1. Ask in the worker’s language
+
+The worker opens a private Telegram chat and answers three questions about indoor fuel, available warmth and blankets. Each question has buttons and an audio prompt.
+
+### 2. Give the request an owner
+
+A shortage goes to the primary supervisor. If the supervisor stays silent, SafeNight sends a reminder and then transfers the request to the backup. Each participant chooses their own language.
+
+### 3. Ask the worker what happened
+
+A supervisor can report that help arrived. The worker can confirm or choose **अभी भी ज़रूरत है** (Still needed) to reopen the request. Silence leaves it open.
+
+</td>
+</tr>
+</table>
+
+## Live test results
+
+**35.52 seconds from reporting insufficient blankets to backup assignment.** Three people used the deployed bot in a staged test on 19 December 2026. The interval includes two short demo waits and processing time. It measures software escalation, not delivery of a blanket.
+
+| Time in Mumbai | What happened |
 |---|---|
-| [Worker on Telegram](docs/LIVE_TESTS.md) | Received Hindi prompts and audio. A later English session completed the same questionnaire. |
-| [Mumbai deployment](docs/HEALTH.json) | 14 stack resources. HTTPS authentication checked. Recurring schedule disabled. |
-| [Four AWS timer executions](docs/AWS_EVIDENCE.json) | Two synthetic runs tested outdated deadlines. Two additional executions ran on the worker-only site. |
-| [Both languages](docs/BILINGUAL_EVIDENCE.json) | Telegram accepted Raveena through the webhook and a separate Aditi test attachment. Both supervisors reported English playback. One send reused a cached Telegram file ID. |
-| [37 local tests](docs/TEST_REPORT.md) | Includes concurrent handlers, replay, retries, rejection and simulated cross-language closure. |
-| [Supervisor acceptance](docs/MANUAL_ACCEPTANCE.md) | Primary and backup linked to the same worker. Both received the menu and empty queue response. |
-| **Pending live** | Worker switch back to Hindi, fresh blanket request, primary receipt, reminder, backup escalation and worker confirmation. |
+| 22:05:44.966 | The worker answered **नहीं** to “क्या सभी के पास पर्याप्त कंबल हैं?” (Does everyone have enough blankets?) |
+| 22:05:45 | AWS recorded the English primary notification. |
+| 22:06:03.726 | AWS recorded one reminder for the primary. |
+| 22:06:20.489 | Ownership transferred to the backup and triggered an English alert. |
+| 22:08:59 check | After the primary tried the old Accept button, ownership and request version were unchanged. |
 
-### A worker reports indoor fuel
+The tester confirmed that both supervisors received the expected messages. The times above come from AWS records.
 
-<img src="docs/images/worker-check.png" width="340" alt="Original Hindi Telegram session showing a heating question, an audio attachment, preventive guidance and a recorded assistance request">
+**What closed?** In a separate staged case, an operator transferred an older request to the backup. The backup reported assistance in English and the worker confirmed in Hindi. DynamoDB recorded `RESOLUTION_CONFIRMED`. The fresh blanket request remained `ESCALATED` at the last check. Its acknowledgement, rejection and final confirmation still need live testing.
 
-This original pre-upgrade screenshot shows preventive guidance and a request acknowledgement. The request reached ESCALATED. No supervisor was assigned, so no supervisor received it. The case remains open. Adding supervisors later did not transfer ownership.
-
-## How a staged handoff works
-
-A worker can report insufficient blankets in Hindi while both supervisors receive English prompts. Each recipient sees their own language. The handler checks the current request version before accepting a delivery decision. [Manual test plan](docs/MANUAL_ACCEPTANCE.md)
-
-1. In a registered private chat, use `/start` or `/language` to choose **English** (Raveena) or **हिन्दी** (Aditi). Everyone chooses independently.
-2. The worker uses `/check` to answer three questions about fuel, alternatives and bedding. Unknown answers remain unverified. `/request` asks for help directly.
-3. A shortage creates an assignment. In demo mode, two 15-second waits separate the primary notification, reminder and backup escalation. Actual delivery includes processing time. These intervals have no validated emergency meaning.
-4. Supervisors use `/pending`. Workers use `/status`. A worker can reject a reported delivery and reopen the request. Silence cannot close it.
-5. `/emergency` provides immediate guidance outside the questionnaire. SafeNight cannot detect carbon monoxide, diagnose exposure, call responders or verify physical delivery.
+[Staged run evidence](docs/STAGED_RUN.md) · [Manual acceptance](docs/MANUAL_ACCEPTANCE.md) · [Automated tests](docs/TEST_REPORT.md)
 
 ## Architecture
 
@@ -59,7 +90,19 @@ The Lambda handler checks identity and role. A conditional DynamoDB write record
 
 [Service choices](docs/ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [Decision records](docs/adr/) · [Security](docs/SECURITY.md) · [Product evidence](docs/PROBLEM_VALIDATION.md)
 
-## Reproduce the local checks
+## How to use it
+
+Registered participants use a private chat with the configured bot.
+
+| Who | Commands |
+|---|---|
+| Everyone | `/start` activates a registered account. `/language` switches between English (Raveena) and Hindi (Aditi). |
+| Worker | `/check` starts the daily questionnaire. `/request` asks for warmth directly. `/status` shows the current request. |
+| Supervisor | `/pending` shows the current assignment and available actions. |
+
+The bot offers emergency guidance through `/emergency`. It cannot detect carbon monoxide, diagnose exposure, dispatch responders or verify physical delivery. The demo schedule is disabled.
+
+## Run locally
 
 Use Python 3.12, Git and uv. From the repository root in PowerShell run
 
@@ -79,10 +122,12 @@ Run the Git scanner in a checkout with history. Unit tests and the benchmark use
 
 The demo estimate is **$0.25** under a $2 planning ceiling. Actual charges are unknown. The current serial scheduler and one-trio data model are unsuitable for large fleets. [Cost model](docs/COST_ANALYSIS.md) · [Capacity projections](docs/SCALING.md) · [Known limits](docs/LIMITATIONS.md)
 
-## Submission and authorship
+## Team Axiom
 
-[Judge profile](docs/PROJECT_PROFILE.md) · [Submission copy](docs/SUBMISSION.md) · [Acceptance checklist](docs/MANUAL_ACCEPTANCE.md) · [Interview guide](docs/ENGINEERING_INTERVIEW.md)
+- [Bala Praharsha Mannepalli](https://github.com/balapraharsha)
+- Rakesh sankar Pydi
+- Yasasswini Idimukkala
 
-[Bala Praharsha Mannepalli](https://github.com/balapraharsha) directed the problem, requirements, budget and verification priorities. B.Tech in Computer Science and Engineering, Artificial Intelligence specialization · BS in Data Science, IIT Madras. Interests include AI/ML engineering, cloud computing, distributed systems and applied problem-solving.
+[Contributions and dependencies](docs/CONTRIBUTIONS.md) · [AI assistance disclosure](docs/AI_DISCLOSURE.md) · [Submission materials](docs/SUBMISSION.md) · [Readiness report](docs/FINAL_READINESS_REPORT.md)
 
-OpenAI Codex assisted with implementation, deployment, tests and documentation. [Contributions](docs/CONTRIBUTIONS.md) · [AI disclosure](docs/AI_DISCLOSURE.md). The author has not selected a repository license. No open-source grant is implied.
+OpenAI Codex assisted with implementation, deployment, testing and documentation. No open-source license has been selected.

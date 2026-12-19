@@ -3,6 +3,8 @@
 
 Winter Safety and Worker Welfare · WeMakeDevs AWS Winter Hacks 2026 submission candidate
 
+**Team Axiom** · Bala Praharsha Mannepalli · Rakesh sankar Pydi · Yasasswini Idimukkala
+
 Project direction · [Bala Praharsha Mannepalli](https://github.com/balapraharsha)
 
 ## The problem
@@ -14,11 +16,11 @@ A private Telegram check collects three structured answers in English or Hindi. 
 ## What reviewers can inspect today
 - [Original worker screen](images/worker-check.png) showing the Hindi check, audio and preventive guidance.
 - [AWS evidence](HEALTH.json) for the Mumbai stack, authenticated webhook and disabled schedule.
-- [Live verification](LIVE_TESTS.md) shows the original unassigned escalation, subsequent supervisor activation and both empty queues.
+- [Staged live run](STAGED_RUN.md) showing a Hindi blanket request, English reminder and automatic backup assignment in 35.52 seconds. A separate case verified worker confirmation after manual transfer.
 - [Tests](TEST_REPORT.md) showing a simulated cross-language handoff, stale actions and worker-controlled closure.
 
 ## What remains to prove
-Primary and backup receipt of an assigned request, the complete worker decision on live Telegram, an approved recording and usability with the intended population. No field outcomes are claimed. The demo budget model is $0.25. Billing was not available.
+Backup acknowledgement, rejection and final worker confirmation on the same blanket request, an approved recording and usability with the intended population. No field outcomes are claimed. The demo budget model is $0.25. Billing was not available.
 
 [Submission copy](SUBMISSION.md) · [Judge assessment](AUDIT.md) · [AI disclosure](AI_DISCLOSURE.md) · [Final readiness report](FINAL_READINESS_REPORT.md)
 
