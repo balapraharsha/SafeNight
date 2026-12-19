@@ -21,7 +21,8 @@ The [official rules](https://www.wemakedevs.org/aws/winter/rules) require a publ
 - [x] Verify the worker’s Hindi switch and playback (ACT-004-R1).
 - [x] Obtain approval and transfer the old request manually (OPS-001).
 - [x] Verify the primary request, reminder, automatic transfer and stale primary action. See [staged run](STAGED_RUN.md).
-- [ ] Complete the [acceptance protocol](MANUAL_ACCEPTANCE.md) for backup acknowledgement, worker rejection and closure on the blanket case.
+- [x] Verify backup acknowledgement, rejection and closure on the blanket case.
+- [ ] Review remaining edge cases and separate drills in the [acceptance protocol](MANUAL_ACCEPTANCE.md).
 - [ ] Confirm playback and comprehension in both languages and obtain independent emergency-script review.
 - [ ] Have an authorized administrator inspect deployed bucket controls, effective IAM, drift and attributable charges. Record the outcome even if billing attribution is unavailable.
 - [x] Verify worker closure on the manually transferred earlier case. Preserve the fresh blanket request and its history.

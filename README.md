@@ -64,7 +64,7 @@ A supervisor can report that help arrived. The worker can confirm or choose **�
 
 The tester confirmed that both supervisors received the expected messages. The times above come from AWS records.
 
-**What closed?** In a separate staged case, an operator transferred an older request to the backup. The backup reported assistance in English and the worker confirmed in Hindi. DynamoDB recorded `RESOLUTION_CONFIRMED`. The fresh blanket request remained `ESCALATED` at the last check. Its acknowledgement, rejection and final confirmation still need live testing.
+**The worker had the final say.** The backup accepted the assignment and later reported assistance. The worker selected **अभी भी ज़रूरत है** (Still needed). The original request reopened, and an old Yes button had no effect. After the backup reported again, the worker chose **हाँ** on the new prompt. At 22:24:15 IST, DynamoDB recorded `RESOLUTION_CONFIRMED` on the same request.
 
 [Staged run evidence](docs/STAGED_RUN.md) · [Manual acceptance](docs/MANUAL_ACCEPTANCE.md) · [Automated tests](docs/TEST_REPORT.md)
 

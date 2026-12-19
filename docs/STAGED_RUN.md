@@ -4,7 +4,7 @@
 
 The worker used Hindi. The primary and backup supervisors used English. Participants reported what appeared in Telegram. AWS supplied the event times below. A Telegram send accepted by the API does not independently establish human receipt.
 
-## Blanket request · BLK-001 to BLK-007
+## Blanket request · BLK-001 to BLK-015
 
 | Time | Evidence |
 |---|---|
@@ -19,6 +19,14 @@ The worker used Hindi. The primary and backup supervisors used English. Particip
 | 22:06:22.129 | The execution succeeded. Both Lambda tasks succeeded. |
 | 22:08:59 | One additional update after the reported stale Accept tap. Revision 172 advanced to 173. Owner, request version, 50 jobs and 21 audit entries stayed unchanged. Ignored updates do not identify the exact button. |
 | 22:11:53 | Read-only recheck confirmed the backup still owned the open request. Seven executions visible. Recurring schedule disabled. CloudWatch log search denied. |
+| 22:16:07.624 | Backup acknowledged the request. The 45-second follow-up returned it to ESCALATED at 22:16:55. |
+| 22:19:39.003 | Backup reported assistance. The worker received the Hindi prompt. The timer finished without closing the request. |
+| 22:20:52.522 | Worker rejected the report. The same request reopened, then escalated again at 22:21:27. |
+| 22:22:27 check | After the old Yes button was tapped, the version and owner were unchanged. |
+| 22:23:14.801 | The backup reported again. The worker received a fresh Hindi prompt. |
+| 22:23:51.587 | The second confirmation workflow finished. The request was still open. |
+| 22:24:15.281 | Worker confirmed the latest report. The only closure on this blanket request matched the worker account. |
+| 22:24:43 check | DynamoDB revision 224, RESOLUTION_CONFIRMED. All 11 visible executions across sessions succeeded. Schedule disabled. Log search denied. |
 
 The response execution took 33.607 seconds. From request creation to ownership transfer, 35.523 seconds elapsed. These measurements describe one staged run with 15-second demo waits. No physical delivery or field response time was measured.
 
@@ -28,6 +36,6 @@ An operator transferred the old case from a placeholder to the enrolled backup. 
 
 ## Remaining acceptance steps
 
-The earlier acknowledgement test failed. On the blanket case, verify the backup queue and acknowledgement, then test worker rejection, stale confirmation and final worker-controlled closure. The backup queue before automatic transfer was not observed. Preserve this gap for a separate run.
+The pre-transfer backup queue and a duplicate tap after closure were not tested live. Separate negative checks remain in the manual protocol.
 
 [Detailed observations](LIVE_TESTS.md) · [Acceptance protocol](MANUAL_ACCEPTANCE.md) · [Submission checklist](SUBMISSION_CHECKLIST.md)
