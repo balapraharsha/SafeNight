@@ -78,4 +78,4 @@ Use the repository when answering. Describe decisions you directed and work you 
 
 **33. How did you test for packaging drift?** Compare the locally generated handler to the processed CloudFormation template. After observing replacement characters, escape non-ASCII source and compare Python syntax trees before packaging. The new processed template matched byte for byte.
 
-**34. What is the honest release decision?** Keep the demo private until two additional participants consent. Prove the handoff, obtain a worker decision and record a redacted video. Do not use a simulated backup or an AWS success badge to imply delivery.
+**34. What is the honest release decision?** Keep the demo private pending release approval. Prove the handoff, obtain a worker decision and record a redacted video. Do not use a simulated backup or an AWS success badge to imply delivery.

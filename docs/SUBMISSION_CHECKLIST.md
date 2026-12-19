@@ -14,10 +14,11 @@ The [Winter Hacks overview](https://www.wemakedevs.org/aws/winter) gives a 17 De
 The [official rules](https://www.wemakedevs.org/aws/winter/rules) require a public repository, an AWS demonstration in a public or unlisted YouTube video shorter than three minutes, and a short writeup. Include tool and dependency credits. Judges rely on the submitted materials. The organizer does not require our three-account acceptance test. It is necessary to claim the full workflow was proven live.
 
 - [ ] Verify age, current student enrollment in India, individual registration, event check-in, AWS Builder Center verification, eligibility and build dates. The interview section has additional conditions, including graduation cohorts and verification timing. Confirm those separately with the organizer. No personal eligibility assessment was performed.
-- [ ] Preserve genuine commit history. Review the author address before pushing. The history-free review archive is not a substitute for the public repository.
+- [ ] Preserve genuine commit history. Review the author address before public release. The existing GitHub repository is private. The history-free review archive is not a substitute for the public repository.
 
 ## Required before claiming full verification
-- [ ] Obtain two additional participants’ consent for the current worker and approve the existing-site migration, or use an independent consented trio.
+- [x] Verify both supervisor roles, English selection and empty queues on the existing site.
+- [ ] Verify the worker’s Hindi switch and playback. Obtain separate approval before transferring the old request.
 - [ ] Follow the [acceptance protocol](MANUAL_ACCEPTANCE.md). Preserve original timestamps and redact identifiers. Prove actual request receipt, reminder, backup transfer and worker decision.
 - [ ] Confirm playback and comprehension in both languages and obtain independent emergency-script review.
 - [ ] Have an authorized administrator inspect deployed bucket controls, effective IAM, drift and attributable charges. Record the outcome even if billing attribution is unavailable.

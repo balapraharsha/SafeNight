@@ -1,30 +1,35 @@
 # SafeNight
 **Warmth Without Silent Danger**
 
-Winter Safety and Worker Welfare · AWS Winter Hacks 2026 · Mumbai, India
+English and हिन्दी · Telegram voice and buttons · AWS serverless in Mumbai · Winter Hacks 2026
 
 A night guard may know that burning charcoal indoors is dangerous and still have no blanket. SafeNight gives workers a private way to report that shortage in Hindi or English. A supervisor can accept responsibility and report delivery. **Only the worker can confirm that help arrived.**
 
 [Read the final audit](docs/FINAL_READINESS_REPORT.md) · [Inspect AWS evidence](docs/HEALTH.json) · [Review the demo plan](docs/DEMO_SCRIPT.md)
 
-## What actually ran
+## Verification · 19 December 2026
+
+**All three accounts are active.** Both supervisors selected English and received “No assigned request.” The earlier case still belongs to a placeholder. A live handoff remains pending.
 
 | Evidence | Result |
 |---|---|
-| [One worker on Telegram](docs/LIVE_TESTS.md) | Received Hindi prompts and audio. A later English session completed the same questionnaire. |
+| [Worker on Telegram](docs/LIVE_TESTS.md) | Received Hindi prompts and audio. A later English session completed the same questionnaire. |
 | [Mumbai deployment](docs/HEALTH.json) | 14 stack resources. HTTPS authentication checked. Recurring schedule disabled. |
 | [Four AWS timer executions](docs/AWS_EVIDENCE.json) | Two synthetic runs tested outdated deadlines. Two additional executions ran on the worker-only site. |
-| [Both languages](docs/BILINGUAL_EVIDENCE.json) | Telegram accepted Raveena through the webhook and a separate Aditi test attachment. Playback quality remains unverified. |
+| [Both languages](docs/BILINGUAL_EVIDENCE.json) | Telegram accepted Raveena through the webhook and a separate Aditi test attachment. Both supervisors reported English playback. One send reused a cached Telegram file ID. |
 | [37 local tests](docs/TEST_REPORT.md) | Includes concurrent handlers, replay, retries, rejection and simulated cross-language closure. |
-| **Pending live** | Two consenting supervisors, actual alert receipt, worker-confirmed closure and a recorded demo. |
+| [Supervisor acceptance](docs/MANUAL_ACCEPTANCE.md) | Primary and backup linked to the same worker. Both received the menu and empty queue response. |
+| **Pending live** | Worker switch back to Hindi, fresh blanket request, primary receipt, reminder, backup escalation and worker confirmation. |
 
 ### A worker reports indoor fuel
 
 <img src="docs/images/worker-check.png" width="340" alt="Original Hindi Telegram session showing a heating question, an audio attachment, preventive guidance and a recorded assistance request">
 
-This original pre-upgrade screenshot shows preventive guidance and a request acknowledgement. The request reached ESCALATED. No supervisor was assigned, so no supervisor received it. The case remains open. The current worker-only test configuration cannot arrange assistance.
+This original pre-upgrade screenshot shows preventive guidance and a request acknowledgement. The request reached ESCALATED. No supervisor was assigned, so no supervisor received it. The case remains open. Adding supervisors later did not transfer ownership.
 
 ## How a staged handoff works
+
+A worker can report insufficient blankets in Hindi while both supervisors receive English prompts. Each recipient sees their own language. The handler checks the current request version before accepting a delivery decision. [Manual test plan](docs/MANUAL_ACCEPTANCE.md)
 
 1. In a registered private chat, use `/start` or `/language` to choose **English** (Raveena) or **हिन्दी** (Aditi). Everyone chooses independently.
 2. The worker uses `/check` to answer three questions about fuel, alternatives and bedding. Unknown answers remain unverified. `/request` asks for help directly.

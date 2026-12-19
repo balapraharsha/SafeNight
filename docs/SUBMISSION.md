@@ -30,7 +30,7 @@ Scheduler supplies one disabled local-time trigger. Polly Standard voices fixed 
 
 ## Verification and credits
 
-One worker received a Hindi check, selected English and completed the questionnaire. The case escalated without an assigned recipient. End-to-end supervisor receipt and worker confirmation are demonstrated in local tests only. The service cannot dispatch responders. OpenAI Codex assisted with coding, infrastructure, deployment, validation and writing. [Contributions and tools](CONTRIBUTIONS.md)
+One worker received a Hindi check, selected English and completed the questionnaire. The case escalated without an assigned recipient. Both supervisors later joined and verified empty queues. End-to-end supervisor receipt and worker confirmation are demonstrated in local tests only. The service cannot dispatch responders. OpenAI Codex assisted with coding, infrastructure, deployment, validation and writing. [Contributions and tools](CONTRIBUTIONS.md)
 
 ## Recording checklist
 - [ ] Confirm consent, hide names, chat IDs, account identifiers, webhook details and console notifications.

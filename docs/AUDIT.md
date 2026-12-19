@@ -12,7 +12,7 @@
 
 ## Five release risks in priority order
 
-1. **Submission blocker** · Two consenting supervisors and a live cross-language resolution are missing.
+1. **Submission blocker** · Both supervisors are active. Live cross-language resolution remains unverified.
 2. **Submission blocker** · No final recording or verified official rules checklist. The storyboard is a plan.
 3. **Publication decision** · Review the Git author address, license choice and screenshot permissions. Do not push the existing history without review.
 4. **Operational risk** · Access controls are only partially verified. Billing, effective IAM and bucket inspection need a privileged reviewer.

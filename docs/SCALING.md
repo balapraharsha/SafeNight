@@ -16,7 +16,7 @@ Standard uses $0.0000285 per transition from the project’s Mumbai price lookup
 
 ## Which constraint breaks first?
 
-- **100** · Even 0.5 seconds per initial worker would require 50 seconds against the 28-second Lambda timeout. At least 200 initial sends are needed. The worker-only site has zero scheduled months. No live fleet fan-out has been verified. Validate a small staggered cohort before contemplating operation.
+- **100** · Even 0.5 seconds per initial worker would require 50 seconds against the 28-second Lambda timeout. At least 200 initial sends are needed. The demo schedule remains disabled. No live fleet fan-out has been verified. Validate a small staggered cohort before contemplating operation.
 - **1,000** · A synchronized check can put late responses past demo deadlines. Each additional answer requires database reads, conditional writes and delivery claims. Bound concurrency, distribute dispatch over time, and separate the consented roster from history before raising limits.
 - **10,000** · The 72,000 transitions alone would exceed $2 for one night. A full scan would include approximately 40,000 identity and site records under today's model. Redesign assignments, load-test backpressure, set per-site quotas and budget separately before attempting deployment. No such changes were provisioned.
 

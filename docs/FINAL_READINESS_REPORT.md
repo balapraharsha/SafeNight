@@ -1,18 +1,19 @@
 # SafeNight · Final readiness report
 
-**NOT READY for submission** · 18 December 2026 · AWS Mumbai · Feature freeze in effect
+**NOT READY for submission** · 19 December 2026 · AWS Mumbai · Feature freeze in effect
 
 SafeNight has a deployed worker interaction and a locally tested cross-language resolution flow. **The existing assistance request is still open.** It reached ESCALATED without an enrolled supervisor. No primary or backup received that request. No worker has confirmed a real supervisor handoff through the live service.
 
-The application is suitable for a private engineering walkthrough. Public submission is blocked by the missing public repository, final video and release review. The project’s stricter live demonstration goal additionally requires two consenting supervisor accounts. There is no evidence of real-world harm reduction.
+The application is suitable for a private engineering walkthrough. Public submission is blocked by the missing public repository, final video and release review. Both supervisors are now active, but their assignment queues are empty. There is no evidence of real-world harm reduction.
 
 ## Verified results
 
 | Area | Evidence and limits |
 |---|---|
-| Deployment | [Health snapshot](HEALTH.json) at 10:42 UTC. Stack UPDATE_COMPLETE. All 14 resources complete. No new services. Scheduler DISABLED in Asia/Kolkata. |
+| Deployment | [Health snapshot](HEALTH.json) on 18 December at 10:42 UTC. Stack UPDATE_COMPLETE. All 14 resources complete. No new services. Scheduler DISABLED in Asia/Kolkata. |
 | Live worker | [Original worker screen](images/worker-check.png), [bilingual evidence](BILINGUAL_EVIDENCE.json) and [test notes](LIVE_TESTS.md). One worker began in Hindi and finished the same check after selecting English. Two distinct fresh live questionnaires were not completed. |
-| Speech | Telegram accepted the English welcome through the webhook and the Hindi sample through a direct approved worker test. Cached MP3 and Telegram file sizes matched. Playback quality and live file-ID reuse remain unverified. |
+| Speech | Telegram accepted the English welcome through the webhook and the Hindi sample through a direct approved worker test. Cached MP3 and Telegram file sizes matched. On 19 December the primary reused a Telegram file ID and the backup received an upload. English playback was participant-reported. |
+| Supervisor setup | [ENR-002 through ACT-003](MANUAL_ACCEPTANCE.md) verified linkage, activation and empty queues. At 21:35 IST the worker still had English selected. ACT-004 remains pending. |
 | Timers | Four successful Standard executions. Two concern the worker-only site and two exercised the same synthetic stale input. Replay held the synthetic item at revision 2 with zero jobs. [History](AWS_EVIDENCE.json). |
 | Local tests | [37 passed](TEST_REPORT.md), including five failures reproduced before correction. Configured Ruff checks and formatting passed. No percentage coverage claim. |
 | Benchmark | 1,000 sequential local cases completed. Post-fix median 100.9 µs and p95 157.1 µs. [Method](BENCHMARKS.md) excludes network calls and waits. One live synthetic timer took 33.420 seconds. |
@@ -31,7 +32,7 @@ Conditional writes and version checks protect logical transitions. An external s
 - The webhook matched Telegram. Wrong-secret traffic returned 403, malformed authenticated input returned 400, and an ignored media update returned 200. Two secret parameters were SecureStrings. Log retention was three days.
 - The processed template declared all four S3 public-access blocks and three runtime boundaries. Anonymous listing and a known object HEAD returned 403. Direct policy, public-access configuration and IAM role reads were denied. An administrator must confirm effective controls. [Permission findings](SECURITY.md).
 - The local Git object scan found no matches for its sensitive-content patterns. Commit identities contain a non-noreply email. Obtain approval for visibility before publishing. The welcome screenshot with enrollment data stays excluded. Review consent for the included screenshot.
-- No project license is present. Do not imply an open-source license. The author should decide distribution terms and verify dependencies, contributions and the [AI disclosure](AI_DISCLOSURE.md). No remote was configured during the audit. No upload or public submission was performed.
+- No project license is present. Do not imply an open-source license. The author should decide distribution terms and verify dependencies, contributions and the [AI disclosure](AI_DISCLOSURE.md). The GitHub repository was subsequently verified private. Public release remains unauthorized.
 
 ## Submission order
 

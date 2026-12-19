@@ -16,7 +16,7 @@
 
 ## Existing test site
 
-The first worker’s indoor-fuel request is escalated to an unassigned placeholder. The CLI registers new trios only. The simplest independent demo uses a fresh consenting trio while preserving the earlier site. To reuse the existing worker with two new supervisors, review a conditional enrollment migration first. Verify current membership and revision, avoid duplicate identities, preserve all answers and audit history and transfer unresolved ownership explicitly. A role list change alone does not change the owner on the request. Do not reset or close the case administratively. Demonstrate a fresh shortage only after legitimate worker confirmation and a fresh check date.
+The first worker’s indoor-fuel request is escalated to an unassigned placeholder. The CLI registers new trios only. The simplest independent demo uses a fresh consenting trio while preserving the earlier site. Both supervisors have now joined. Obtain separate approval for any ownership transfer. Verify current membership and revision, avoid duplicate identities, preserve all answers and audit history and transfer unresolved ownership explicitly. A role list change alone does not change the owner on the request. Do not reset or close the case administratively. Demonstrate a fresh shortage only after legitimate worker confirmation and a fresh check date.
 
 ## Editing controls
 
@@ -33,4 +33,4 @@ Use this distinct 2 minute 30 second version. Do not stage fake Telegram chats. 
 | 0:45–1:10 | Show the actual bilingual bot and play a consented audio sample | “Each registered participant can select English or Hindi. The language changes the prompt while the answer identifiers stay the same.” |
 | 1:10–1:40 | Redacted AWS console showing Standard waits and DynamoDB | “Here are the AWS timers and the escalated record. There was no assigned supervisor in this test. The notification did not arrive. The request remained open. A successful timer cannot establish receipt.” |
 | 1:40–2:10 | Run python -m pytest tests/test_bilingual.py -k cross_language_resolution -v and show the assertions | “This separate local simulation tests the unverified handoff. An English backup reports delivery. The worker rejects in Hindi. A stale confirmation fails. Only the new confirmation closes the case.” |
-| 2:10–2:30 | Architecture and limitations | “We still need two consenting supervisors and field usability review. SafeNight cannot detect gas or call responders. Our next test is actual receipt and resolution. Warmth Without Silent Danger.” |
+| 2:10–2:30 | Architecture and limitations | “Both supervisors joined. We still need a live handoff and field usability review. SafeNight cannot detect gas or call responders. Our next test is actual receipt and resolution. Warmth Without Silent Danger.” |
