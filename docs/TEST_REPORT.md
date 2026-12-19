@@ -41,3 +41,7 @@ The packaging check also compares syntax trees before and after escaping Unicode
 The 19 December rerun passed all 37 tests in 15.48 seconds. Ruff checks passed and all 18 files were formatted. [Live evidence](STAGED_RUN.md) separately covers both supervisor deliveries.
 
 Remaining gaps include live duplicate confirmation after closure, real IAM binding inspection, production-level contention, replay after a crash between Telegram acceptance and recording it, timer exhaustion, long-term item growth, cold starts under load, clinical review and actual teardown. No line coverage percentage was measured.
+
+## README verification rerun
+
+All 37 tests passed in 20.35 seconds. Ruff passed E4, E7, E9 and F checks. All 18 Python files passed the format check. This was a local rerun. The live observations retain their original dates.

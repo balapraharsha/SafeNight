@@ -1,6 +1,6 @@
 # SafeNight — Warmth Without Silent Danger
 
-**Team Axiom** · Bala Praharsha Mannepalli · Rakesh sankar Pydi · Yasasswini Idimukkala
+**Team Axiom** · Mannepalli Bala Praharsha · Rakesh Sankar Pydi · Yasasswini Idimukkala
 
 ## Elevator pitch • 50 words
 SafeNight helps night guards request safer warmth using bilingual Telegram audio and buttons. When a worker reports missing blankets, a supervisor receives the request. Silence triggers a reminder and backup escalation. Only the worker can confirm delivery. The prototype uses AWS to keep unresolved needs visible after a missed response.

@@ -1,11 +1,11 @@
 # SafeNight
 **Warmth Without Silent Danger**
 
-Winter Safety and Worker Welfare · WeMakeDevs AWS Winter Hacks 2026 submission candidate
+Winter Safety and Worker Welfare · Built for [WeMakeDevs AWS Winter Hacks 2026](https://www.wemakedevs.org/aws/winter)
 
-**Team Axiom** · Bala Praharsha Mannepalli · Rakesh sankar Pydi · Yasasswini Idimukkala
+**Team Axiom** · Mannepalli Bala Praharsha · Rakesh Sankar Pydi · Yasasswini Idimukkala
 
-Project direction · [Bala Praharsha Mannepalli](https://github.com/balapraharsha)
+Project direction · [Mannepalli Bala Praharsha](https://github.com/balapraharsha)
 
 ## The problem
 A night guard may lack sufficient bedding. Advising against charcoal in a sleeping room explains a hazard but cannot supply a blanket. SafeNight asks who can respond and how the worker can report that help is still missing.

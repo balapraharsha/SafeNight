@@ -6,3 +6,7 @@ On 18 December 2026, Windows Python 3.12.13 ran `python scripts/benchmark.py` fr
 These are repetitions of one path. No random distribution, concurrent handlers, network, service mocks, database, retry delays or real waits enter the timed loop. Telegram and AWS adapters are bypassed. The suite separately simulates failures and revision races. Timing cannot establish throughput, API latency, real escalation accuracy or worker outcomes. A separate [AWS execution](LIVE_TESTS.md) measured two waits on a synthetic stale event.
 
 A one-way prompt lacks structured replies, need classification, assigned ownership, escalation, logical request deduplication, receipt confirmation, unresolved tracking and an action history. This is a capability comparison, with no timed baseline implementation.
+
+## README verification rerun
+
+The same local script completed 1,000 iterations during the README review. Median was 99.5 µs and p95 was 115.2 µs. The README retains the original post-fix figures for traceability. Neither sample measures end-to-end response time.

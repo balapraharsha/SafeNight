@@ -1,6 +1,6 @@
 # SafeNight · Final readiness report
 
-**Team Axiom** · Bala Praharsha Mannepalli · Rakesh sankar Pydi · Yasasswini Idimukkala
+**Team Axiom** · Mannepalli Bala Praharsha · Rakesh Sankar Pydi · Yasasswini Idimukkala
 
 **NOT READY for submission** · 19 December 2026 · AWS Mumbai · Feature freeze in effect
 
